@@ -50,7 +50,7 @@ The site is related to the Dobrigado site but does not share its design system.
 - Colour: dark mode is a soft black `#171717` with off-white `#f3f3f3`. Light mode is white with black `#0a0a0a`. Both use one aqua `#a3d6d3`, the same as Dobrigado. The background is flat. On white, the aqua is too pale to read (1.6:1), so use `--aqua` for the big full stop only. Use `--accent` (`#27696a` on white) for small full stops, text, underlines and focus rings.
 - Places to change a colour: `app/globals.css` (page), `lib/theme.ts` (browser bar, manifest), `lib/mark.tsx` (share images), `app/icon.svg` (icons).
 - Name: "andre." fills the page from edge to edge. `--fit` in `app/globals.css` is the width of the word in em. If the word, font or letter spacing changes, measure it again.
-- Full stop: the page has one. It is round. It moves to the link a visitor points at or tabs to, and to the heading of the next page. To include a link, add `data-stop` to it and put a `<Stop />` inside. With reduced motion or no JavaScript, it does not move.
+- Full stop: the page has one. It is round. It moves to the link a visitor points at or tabs to, and to the heading of the next page. When the pointer leaves a link, the full stop follows the pointer, and it goes back to the name when the pointer is at the top of the page. To include a link, add `data-stop` to it and put a `<Stop />` inside. With reduced motion or no JavaScript, it does not move.
 - Tab icon: "a." on a black tile, or on a white tile when the device is in dark mode. The home screen icon is made from the same file.
 - Corners: 16px on the Dobrigado panel, 12px on the command box.
 - Lists: work, projects and tools use the same row: name, then note. An arrow marks a link: `↗` leaves the site, `→` stays on it.

@@ -482,9 +482,7 @@ button:focus-visible {
   border-radius: 50%;
   background: var(--aqua);
   transform-origin: 0 0;
-  transition:
-    transform 0.42s cubic-bezier(0.3, 0.9, 0.25, 1),
-    background-color 0.42s;
+  transition: background-color 0.3s;
   visibility: hidden;
   pointer-events: none;
   forced-color-adjust: none;
