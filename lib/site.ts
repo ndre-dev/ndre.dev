@@ -54,8 +54,8 @@ export const copy: Record<Locale, Copy> = {
       label: 'work',
       href: '/#work',
       lines: [
-        '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group with eight stores.',
-        'i built a *react native shopping app* and released it to real shoppers on ios and android, from one codebase. i also moved four stores from woocommerce to shopify. earlier, 30+ client stores at an agency.',
+        '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group.',
+        'i *shipped react native* to real shoppers on the app store and google play, and led migrations from woocommerce to shopify. earlier, 30+ client stores at an agency.',
         '*available now for permanent or contract work*, remote or hybrid from manchester.',
       ],
       stack:
@@ -93,8 +93,8 @@ export const copy: Record<Locale, Copy> = {
       label: 'trabalho',
       href: '/pt-br#work',
       lines: [
-        '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico com oito lojas.',
-        'criei um *app de compras em react native* e lancei para clientes reais no ios e no android, com uma única base de código. também migrei quatro lojas do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
+        '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico.',
+        '*levei react native* a clientes reais na app store e no google play, e liderei migrações do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
         '*disponível agora para emprego fixo ou contratos*, remoto ou híbrido em manchester.',
       ],
       stack:
