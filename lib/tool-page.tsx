@@ -142,7 +142,6 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
                     ))}
                   </ol>
                 )}
-                {tool.more && <p className="muted">{tool.more[locale]}</p>}
               </section>
 
               <section className="tool-part">

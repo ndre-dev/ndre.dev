@@ -22,8 +22,6 @@ export type Tool = {
   install?: string;
   // Numbered steps, for tools Homebrew cannot install.
   steps?: Record<Locale, string[]>;
-  // A note under the install command.
-  more?: Text;
   needs: Text;
   repo: string;
   // A retina screenshot, drawn at half its pixel size.
@@ -81,58 +79,6 @@ export const tools: Tool[] = [
     },
     category: 'UtilitiesApplication',
     platform: 'macOS 12 or later',
-  },
-  {
-    slug: 'unghost',
-    name: 'unghost',
-    title: 'Unghost',
-    search: {
-      en: {
-        title: 'Unghost: clear extra Claude icons from the Mac Dock',
-        description:
-          'Unghost clears the extra Claude and T3 Code icons that agents leave in the Mac Dock, in one click. Your pinned icon stays. Free, for macOS.',
-      },
-      pt: {
-        title: 'Unghost: tire os ícones extras do Claude do Dock',
-        description:
-          'O Unghost tira do Dock os ícones extras do Claude e do T3 Code que os agentes deixam, com um clique. O ícone fixo fica. Grátis, para macOS.',
-      },
-    },
-    note: {
-      en: 'clears ghost claude icons from the dock',
-      pt: 'tira ícones fantasma do claude do dock',
-    },
-    about: {
-      en: [
-        'Agents in Claude and T3 Code open a headless browser, and macOS files it under the app that opened it. The Dock then fills with extra Claude or T3 Code icons that never leave.',
-        'Unghost counts the extras in the menu bar and clears them in one click. Your pinned Claude icon stays. An optional guard stops new ones from appearing.',
-      ],
-      pt: [
-        'Os agentes do Claude e do T3 Code abrem um navegador sem interface, e o macOS registra esse navegador como parte do app que o abriu. O Dock então se enche de ícones extras do Claude ou do T3 Code que nunca saem.',
-        'O Unghost conta os extras na barra de menus e limpa tudo com um clique. O ícone fixo do Claude fica. Uma proteção opcional impede que novos apareçam.',
-      ],
-    },
-    install: 'brew install ndre-dev/tap/unghost',
-    more: {
-      en: 'To stop new icons from appearing, install the guard from the source repository. Its README explains how.',
-      pt: 'Para impedir que novos ícones apareçam, instale a proteção a partir do repositório. O README explica como.',
-    },
-    needs: {
-      en: 'macOS 13 Ventura or later.',
-      pt: 'macOS 13 Ventura ou mais recente.',
-    },
-    repo: 'https://github.com/ndre-dev/Unghost',
-    shot: {
-      src: '/tools/unghost.webp',
-      width: 434,
-      height: 342,
-      alt: {
-        en: 'Unghost in the menu bar, counting four extra Claude icons.',
-        pt: 'O Unghost na barra de menus, contando quatro ícones extras do Claude.',
-      },
-    },
-    category: 'UtilitiesApplication',
-    platform: 'macOS 13 or later',
   },
   {
     slug: 'glance',
