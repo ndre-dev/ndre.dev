@@ -4,6 +4,7 @@
 
 import type { Metadata } from 'next';
 import { CopyCommand } from '@/lib/copy-command';
+import { FullStop, Stop } from '@/lib/full-stop';
 import { copy, links, site, type Locale } from '@/lib/site';
 import { ThemeToggle } from '@/lib/theme-toggle';
 import { toolCopy, toolPath, tools, type Tool } from '@/lib/tools';
@@ -80,6 +81,7 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
             ndre.dev<span className="sr-only">. {l.home}</span>
           </a>
           <div className="bar-links">
+            <a href={t.work.href}>{t.work.label}</a>
             <a
               href={toolPath(switchTo, tool.slug)}
               hrefLang={copy[switchTo].lang}
@@ -94,7 +96,12 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
 
         <main className="main">
           <section className="intro">
-            <h1 className="name name-tool">
+            {/* Its own name in the page transition, so "andre" fades out and
+                only the full stop travels between the two. */}
+            <h1
+              className="name name-tool"
+              style={{ viewTransitionName: `name-${tool.slug}` }}
+            >
               {tool.name}
               <span className="dot">.</span>
             </h1>
@@ -120,46 +127,54 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
               style={{ width: tool.shot.width / 2 }}
             />
 
-            <section className="tool-part">
-              <h2 className="tools-label">{l.install}</h2>
-              {tool.install && (
-                <>
-                  <CopyCommand command={tool.install} labels={l} />
-                  <p className="muted">{l.other}</p>
-                </>
-              )}
-              {tool.steps && (
-                <ol className="tool-steps">
-                  {tool.steps[locale].map((step) => (
-                    <li key={step}>{step}</li>
+            <div className="tool-parts">
+              <section className="tool-part">
+                <h2 className="label">{l.install}</h2>
+                {tool.install && (
+                  <>
+                    <CopyCommand command={tool.install} labels={l} />
+                    <p className="muted">{l.other}</p>
+                  </>
+                )}
+                {tool.steps && (
+                  <ol className="tool-steps">
+                    {tool.steps[locale].map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+                {tool.more && <p className="muted">{tool.more[locale]}</p>}
+              </section>
+
+              <section className="tool-part">
+                <h2 className="label">{l.needs}</h2>
+                <p>{tool.needs[locale]}</p>
+              </section>
+
+              <section className="tool-part">
+                <h2 className="label">{l.links}</h2>
+                <ul className="tool-links">
+                  {[
+                    { label: l.source, href: tool.repo },
+                    { label: l.releases, href: `${tool.repo}/releases/latest` },
+                  ].map((link) => (
+                    <li key={link.href}>
+                      <a
+                        className="entry entry-solo"
+                        href={link.href}
+                        data-stop
+                      >
+                        <span className="entry-name">
+                          {link.label}
+                          <Stop />
+                        </span>
+                        <span className="entry-arrow" aria-hidden="true" />
+                      </a>
+                    </li>
                   ))}
-                </ol>
-              )}
-              {tool.more && <p className="muted">{tool.more[locale]}</p>}
-            </section>
-
-            <section className="tool-part">
-              <h2 className="tools-label">{l.needs}</h2>
-              <p>{tool.needs[locale]}</p>
-            </section>
-
-            <section className="tool-part">
-              <h2 className="tools-label">{l.links}</h2>
-              <ul className="tools-list">
-                <li>
-                  <a className="entry" href={tool.repo}>
-                    <span className="entry-name">{l.source}</span>
-                    <span className="entry-arrow" aria-hidden="true" />
-                  </a>
-                </li>
-                <li>
-                  <a className="entry" href={`${tool.repo}/releases/latest`}>
-                    <span className="entry-name">{l.releases}</span>
-                    <span className="entry-arrow" aria-hidden="true" />
-                  </a>
-                </li>
-              </ul>
-            </section>
+                </ul>
+              </section>
+            </div>
           </div>
         </main>
 
@@ -174,6 +189,7 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
           </nav>
           <span>{t.location}</span>
         </footer>
+        <FullStop />
       </div>
     </>
   );

@@ -1,6 +1,4 @@
 # The generated images have no file extension, so set their type here.
-/icon
-  Content-Type: image/png
 /apple-icon
   Content-Type: image/png
 /opengraph-image*

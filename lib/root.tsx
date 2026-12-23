@@ -3,7 +3,7 @@
 
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { copy, links, site, studio, type Locale } from '@/lib/site';
+import { copy, email, links, site, studio, type Locale } from '@/lib/site';
 import { themeColour, themeScript } from '@/lib/theme';
 import '@/app/globals.css';
 
@@ -54,10 +54,10 @@ export function StructuredData({ locale }: { locale: Locale }) {
     url: `${site.url}${t.path === '/' ? '' : t.path}`,
     description: t.description,
     jobTitle:
-      locale === 'en' ? 'Shopify technical lead' : 'Líder técnico de Shopify',
+      locale === 'en' ? 'Senior Shopify engineer' : 'Dev Shopify sênior',
     homeLocation: { '@type': 'Place', name: 'Manchester, UK' },
     knowsLanguage: ['en', 'pt-BR'],
-    email: 'mailto:a@ndre.dev',
+    email: `mailto:${email}`,
     sameAs: links
       .filter((link) => link.href.startsWith('https://'))
       .map((link) => link.href),
@@ -75,8 +75,11 @@ export function StructuredData({ locale }: { locale: Locale }) {
 }
 
 export const viewport: Viewport = {
-  // The theme toggle updates this when a visitor picks light.
-  themeColor: themeColour.dark,
+  // The theme toggle updates these when a visitor picks a theme.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: themeColour.light },
+    { media: '(prefers-color-scheme: dark)', color: themeColour.dark },
+  ],
 };
 
 export function RootHtml({

@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const colours = {
-  bg: '#0b1526',
-  fg: '#eef1f6',
-  muted: '#9aa6ba',
-  accent: '#ff6f91',
+  bg: '#171717',
+  fg: '#f3f3f3',
+  muted: '#a6a6a6',
+  accent: '#a3d6d3',
 };
 
 export async function loadFonts() {
@@ -27,27 +27,4 @@ export async function loadFonts() {
       style: 'normal' as const,
     },
   ];
-}
-
-// The "a." mark used for the browser tab and home screen icons.
-export function Mark({ size }: { size: number }) {
-  return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: colours.bg,
-        color: colours.fg,
-        fontFamily: 'Geist',
-        fontSize: size * 0.72,
-        letterSpacing: -size * 0.04,
-        paddingBottom: size * 0.08,
-      }}
-    >
-      a<span style={{ color: colours.accent }}>.</span>
-    </div>
-  );
 }

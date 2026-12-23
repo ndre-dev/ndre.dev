@@ -17,12 +17,12 @@ export function CopyCommand({
       <code className="command-text">{command}</code>
       <button
         type="button"
-        className="command-copy"
+        className="tag"
         onClick={copy}
         aria-label={labels.copyLabel}
       >
         {/* Both labels share one grid cell, so the button never resizes. */}
-        <span aria-hidden="true">
+        <span className="swap" aria-hidden="true">
           <span className={copied ? 'both-hidden' : undefined}>
             {labels.copy}
           </span>
