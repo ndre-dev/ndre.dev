@@ -54,8 +54,9 @@ export const copy: Record<Locale, Copy> = {
       label: 'work',
       href: '/#work',
       lines: [
-        '*six years building shopify themes, custom apps and integrations.* most recently, *technical lead and sole developer* for a uk retail group with *eight stores*.',
-        'i built a *react native shopping app* and released it to *real shoppers on ios and android*, from one codebase. i also moved *four stores from woocommerce* to shopify. earlier, *30+ client stores* at an agency.',
+        '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group with eight stores.',
+        'i built a *react native shopping app* and released it to real shoppers on ios and android, from one codebase. i also moved four stores from woocommerce to shopify. earlier, 30+ client stores at an agency.',
+        '*available now for contract work*, remote or hybrid from manchester.',
       ],
       stack:
         'works with liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
@@ -82,7 +83,7 @@ export const copy: Record<Locale, Copy> = {
     path: '/pt-br',
     ogLocale: 'pt_BR',
     role: 'dev shopify sênior em manchester',
-    tagline: 'faz coisas',
+    tagline: 'cria coisas',
     location: 'manchester, reino unido',
     title: `${site.name} · dev Shopify sênior em Manchester`,
     description: `${site.name}, dev Shopify sênior em Manchester. À frente da Dobrigado, um estúdio de Shopify.`,
@@ -92,8 +93,9 @@ export const copy: Record<Locale, Copy> = {
       label: 'trabalho',
       href: '/pt-br#work',
       lines: [
-        '*seis anos criando temas, apps sob medida e integrações shopify.* mais recentemente, *líder técnico e único dev* de um grupo de varejo britânico com *oito lojas*.',
-        'criei um *app de compras em react native* e lancei para *clientes reais no ios e no android*, com um só código. também migrei *quatro lojas do woocommerce* para o shopify. antes, *30+ lojas de clientes* em uma agência.',
+        '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico com oito lojas.',
+        'criei um *app de compras em react native* e lancei para clientes reais no ios e no android, com uma única base de código. também migrei quatro lojas do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
+        '*disponível agora para contratos*, remoto ou híbrido em manchester.',
       ],
       stack:
         'trabalha com liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
