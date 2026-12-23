@@ -9,9 +9,9 @@ import {
   email,
   links,
   projects,
+  sample,
   site,
   studio,
-  work,
   type Locale,
 } from '@/lib/site';
 import { ThemeToggle } from '@/lib/theme-toggle';
@@ -65,6 +65,39 @@ function Both({
 // CSS draws it, so it takes the same space but is not part of the HTML text.
 function Text({ ghost, children }: { ghost: boolean; children: string }) {
   return ghost ? <span className="ghost" data-text={children} /> : children;
+}
+
+// Text where the words between asterisks stand out.
+function Marked({ ghost, children }: { ghost: boolean; children: string }) {
+  return children.split('*').map((piece, i) => {
+    if (!piece) return null;
+    const text = <Text ghost={ghost}>{piece}</Text>;
+    return i % 2 ? (
+      <strong key={i}>{text}</strong>
+    ) : (
+      <span key={i}>{text}</span>
+    );
+  });
+}
+
+// The hidden language gets plain text, so there is only one link.
+function SampleLink({ ghost }: { ghost: boolean }) {
+  if (ghost) {
+    return (
+      <span className="work-sample">
+        <Text ghost>{sample.name}</Text>
+        <Stop />
+        <span className="entry-arrow" aria-hidden="true" />
+      </span>
+    );
+  }
+  return (
+    <a className="work-sample" href={sample.href} data-stop>
+      <span className="work-sample-name">{sample.name}</span>
+      <Stop />
+      <span className="entry-arrow" aria-hidden="true" />
+    </a>
+  );
 }
 
 // A small tag that copies some text: "brew" after a tool, "copy" after the
@@ -356,20 +389,20 @@ export function Home({ locale: initial }: { locale: Locale }) {
             <Both locale={locale} block>
               {(l, ghost) => (
                 <>
-                  <p className="statement">
-                    <Text ghost={ghost}>{copy[l].work.intro}</Text>
-                  </p>
-                  <ul className="rows">
-                    {work.map((item) => (
-                      <Row
-                        key={item.name.en}
-                        name={item.name[l]}
-                        note={item.note[l]}
-                        href={item.href}
-                        ghost={ghost}
-                      />
+                  <div className="work-lines">
+                    {copy[l].work.lines.map((line) => (
+                      <p key={line}>
+                        <Marked ghost={ghost}>{line}</Marked>
+                      </p>
                     ))}
-                  </ul>
+                  </div>
+                  <p className="work-fine">
+                    <Text ghost={ghost}>{copy[l].work.stack}</Text>
+                  </p>
+                  <p className="work-fine">
+                    <Text ghost={ghost}>{`${copy[l].work.sample} `}</Text>
+                    <SampleLink ghost={ghost} />
+                  </p>
                 </>
               )}
             </Both>

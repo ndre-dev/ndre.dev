@@ -17,7 +17,7 @@ Copy, links and projects live in `lib/site.ts`. The small tools live in `lib/too
 
 - To change page copy, edit both languages in `copy`.
 - To show LinkedIn, set `linkedin` to the profile URL.
-- To change the work section, edit `work` and the `work` text in `copy`. Use facts only. Do not add employers, clients, dates or job titles held elsewhere.
+- To change the work section, edit `work` in `copy`. Words between asterisks stand out. The code sample link is `sample`. Use facts only. Do not add employers, clients, dates or job titles held elsewhere.
 - To change the email address, edit `email`. The page, the footer, the share image and the search data all use it.
 - To add a project, add an entry to `projects`. Give the note in both languages. Project names do not change.
 - To add a tool, add an entry to `tools` and its screenshot to `public/tools/`. The tool gets its own page, share image and sitemap entry.
@@ -53,7 +53,8 @@ The site is related to the Dobrigado site but does not share its design system.
 - Full stop: the page has one. It is round. It moves to the link a visitor points at or tabs to, and to the heading of the next page. When the pointer leaves a link, the full stop follows the pointer, and it goes back to the name when the pointer is at the top of the page. To include a link, add `data-stop` to it and put a `<Stop />` inside. With reduced motion or no JavaScript, it does not move.
 - Tab icon: "a." on a black tile, or on a white tile when the device is in dark mode. The home screen icon is made from the same file.
 - Corners: 16px on the Dobrigado panel, 12px on the command box.
-- Lists: work, projects and tools use the same row: name, then note. An arrow marks a link: `↗` leaves the site, `→` stays on it.
+- Work: a short paragraph, not a list. Rows are only for things a visitor can open.
+- Lists: projects and tools use the same row: name, then note. An arrow marks a link: `↗` leaves the site, `→` stays on it.
 
 ## Dobrigado logo
 

@@ -21,7 +21,14 @@ type Copy = {
   description: string;
   studioNote: string;
   linksLabel: string;
-  work: { label: string; href: string; intro: string };
+  work: {
+    label: string;
+    href: string;
+    // Words between asterisks stand out.
+    lines: string[];
+    stack: string;
+    sample: string;
+  };
   projectsLabel: string;
   toolsLabel: string;
   email: { copy: string; copied: string; label: string };
@@ -46,8 +53,13 @@ export const copy: Record<Locale, Copy> = {
     work: {
       label: 'work',
       href: '/#work',
-      intro:
-        'six years building shopify themes, custom apps and integrations, at agencies and in-house',
+      lines: [
+        '*six years building shopify themes, custom apps and integrations.* most recently, *technical lead and sole developer* for a uk retail group with *eight stores*.',
+        'i built a *react native shopping app* and released it to *real shoppers on ios and android*, from one codebase. i also moved *four stores from woocommerce* to shopify. earlier, *30+ client stores* at an agency.',
+      ],
+      stack:
+        'works with liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
+      sample: 'code sample:',
     },
     projectsLabel: 'projects',
     toolsLabel: 'small tools',
@@ -79,8 +91,13 @@ export const copy: Record<Locale, Copy> = {
     work: {
       label: 'trabalho',
       href: '/pt-br#work',
-      intro:
-        'seis anos criando temas, apps sob medida e integrações shopify, em agências e equipes internas',
+      lines: [
+        '*seis anos criando temas, apps sob medida e integrações shopify.* mais recentemente, *líder técnico e único dev* de um grupo de varejo britânico com *oito lojas*.',
+        'criei um *app de compras em react native* e lancei para *clientes reais no ios e no android*, com um só código. também migrei *quatro lojas do woocommerce* para o shopify. antes, *30+ lojas de clientes* em uma agência.',
+      ],
+      stack:
+        'trabalha com liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
+      sample: 'código de exemplo:',
     },
     projectsLabel: 'projetos',
     toolsLabel: 'ferramentas',
@@ -134,65 +151,8 @@ export const projects: Project[] = [
   },
 ];
 
-// What Andre has done. Facts only: no employers, clients, dates or job titles
-// held elsewhere. An entry with an `href` is a link.
-type Work = {
-  name: Record<Locale, string>;
-  note: Record<Locale, string>;
-  href?: string;
+// The public code sample, linked in the work section.
+export const sample = {
+  name: 'shopify-order-sync-aws',
+  href: 'https://github.com/ndre-dev/shopify-order-sync-aws',
 };
-
-const sample = 'shopify-order-sync-aws';
-
-export const work: Work[] = [
-  {
-    name: { en: 'eight stores', pt: 'oito lojas' },
-    note: {
-      en: 'most recently, technical lead and sole developer for a uk retail group',
-      pt: 'mais recentemente, líder técnico e único dev de um grupo de varejo britânico',
-    },
-  },
-  {
-    name: { en: 'four migrations', pt: 'quatro migrações' },
-    note: {
-      en: 'woocommerce stores moved to shopify',
-      pt: 'lojas que saíram do woocommerce para o shopify',
-    },
-  },
-  {
-    name: { en: 'operations dashboard', pt: 'painel de operações' },
-    note: {
-      en: 'node.js and postgres, kept in sync by webhooks',
-      pt: 'node.js e postgres, sincronizado por webhooks',
-    },
-  },
-  {
-    name: { en: 'shopping apps', pt: 'apps de compras' },
-    note: {
-      en: 'ios and android, from one react native codebase',
-      pt: 'ios e android, com um só código em react native',
-    },
-  },
-  {
-    name: { en: '30+ client stores', pt: '30+ lojas de clientes' },
-    note: {
-      en: 'at agencies, where i also mentored junior developers',
-      pt: 'em agências, onde também orientei devs juniores',
-    },
-  },
-  {
-    name: { en: 'works with', pt: 'trabalha com' },
-    note: {
-      en: 'liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
-      pt: 'liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
-    },
-  },
-  {
-    name: { en: sample, pt: sample },
-    note: {
-      en: 'a public code sample, on github',
-      pt: 'código de exemplo, público no github',
-    },
-    href: `https://github.com/ndre-dev/${sample}`,
-  },
-];

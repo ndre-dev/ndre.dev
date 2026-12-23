@@ -363,7 +363,7 @@ button:focus-visible {
   overflow: hidden;
 }
 
-/* Lists: work, projects and small tools share one shape. Names stand in one
+/* Lists: projects and small tools share one shape. Names stand in one
    column and notes in the next. On phones the note goes under the name. */
 .section {
   scroll-margin-top: 32px;
@@ -378,14 +378,44 @@ button:focus-visible {
   color: var(--muted);
 }
 
-.statement {
-  max-width: 24em;
-  margin-bottom: clamp(28px, 4vw, 44px);
-  font-size: clamp(23px, 3.3vw, 36px);
+/* Work: a short paragraph, so only the things you can open look like rows.
+   The facts stand out and the rest is quiet. */
+.work-lines {
+  display: grid;
+  gap: 0.7em;
+  max-width: 27em;
+  margin-bottom: clamp(24px, 3vw, 32px);
+  font-size: clamp(21px, 2.7vw, 30px);
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.work-lines strong {
+  font-weight: inherit;
+  color: var(--fg);
+}
+
+.work-fine {
+  max-width: 62ch;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.work-sample {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--fg);
+}
+
+.work-sample-name {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
 }
 
 .rows {
@@ -586,7 +616,8 @@ button:focus-visible {
     color: var(--fg);
   }
 
-  a.entry:hover .stop {
+  a.entry:hover .stop,
+  .work-sample:hover .stop {
     opacity: 1;
   }
 
@@ -612,13 +643,15 @@ a.entry:focus-visible .entry-arrow {
   color: var(--fg);
 }
 
-a.entry:focus-visible .stop {
+a.entry:focus-visible .stop,
+.work-sample:focus-visible .stop {
   opacity: 1;
 }
 
 /* When the full stop itself is on its way, do not draw a second one. */
 @media (prefers-reduced-motion: no-preference) {
-  .stop-flies a.entry .stop {
+  .stop-flies a.entry .stop,
+  .stop-flies .work-sample .stop {
     opacity: 0;
   }
 
