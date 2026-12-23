@@ -236,8 +236,7 @@ button:focus-visible {
   margin-left: -0.03em;
 }
 
-/* The full stop is a drawn circle, not a glyph, so it can fly (see
-   lib/full-stop.tsx). It dips a hair under the baseline, as round letters do.
+/* The full stop is a drawn circle, not a glyph, so it is round. It dips a hair under the baseline, as round letters do.
    The real "." is still there to read and copy. */
 .dot {
   display: inline-block;
@@ -490,18 +489,8 @@ button:focus-visible {
   forced-color-adjust: none;
 }
 
-/* On the Dobrigado logo: exactly over the logo's own full stop. */
-.studio-logo .stop {
-  position: absolute;
-  left: 96.06%;
-  top: 56.5%;
-  width: 3.94%;
-  height: 22.77%;
-  margin: 0;
-}
-
-/* The circle that flies between them. It takes the colour of the full stop it
-   lands on (see lib/full-stop.tsx). Only visible away from the name. */
+/* The circle that marks a link (see lib/full-stop.tsx). It comes out of the
+   pointer and goes back into it. The full stop after the name stays put. */
 .flyer {
   position: absolute;
   z-index: 1;
@@ -510,9 +499,8 @@ button:focus-visible {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: var(--aqua);
+  background: var(--accent);
   transform-origin: 0 0;
-  transition: background-color 0.3s;
   visibility: hidden;
   pointer-events: none;
   forced-color-adjust: none;
@@ -520,10 +508,6 @@ button:focus-visible {
 
 .stop-away .flyer {
   visibility: visible;
-}
-
-.stop-away .name .dot {
-  visibility: hidden;
 }
 
 /* The arrow after a note: out of the site, or further into it. Drawn with CSS

@@ -333,12 +333,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
             </p>
           </section>
 
-          <a
-            className="studio"
-            href={studio.href}
-            style={part('studio')}
-            data-stop
-          >
+          <a className="studio" href={studio.href} style={part('studio')}>
             <span className="studio-logo">
               {/* Plain images: the static export has no image optimiser. The
                   panel is the opposite of the page, so black shows on dark. */}
@@ -360,7 +355,6 @@ export function Home({ locale: initial }: { locale: Locale }) {
                 width={520}
                 height={90}
               />
-              <Stop />
             </span>
             <span className="studio-note">
               <Both locale={locale} text={(l) => copy[l].studioNote} />
