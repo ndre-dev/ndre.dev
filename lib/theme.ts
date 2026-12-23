@@ -1,11 +1,12 @@
-// Dark is the default. A visitor who picks light keeps it on later visits.
+// The first visit follows the device's light or dark setting. A visitor who
+// presses the switch keeps that choice on later visits.
 
 export const themeKey = 'theme';
-export const themeColour = { dark: '#0b1526', light: '#f7f8fb' };
+export const themeColour = { dark: '#171717', light: '#ffffff' };
 
 export const introKey = 'intro-seen';
 
 // Runs in <head> before the page paints:
-// - a light visitor sees no dark flash
+// - the theme is right from the first frame
 // - the intro plays once per visit, not on every language switch
-export const themeScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem('${themeKey}')==='light')d.dataset.theme='light'}catch(e){}try{if(sessionStorage.getItem('${introKey}'))d.dataset.intro='done';else sessionStorage.setItem('${introKey}','1')}catch(e){}})()`;
+export const themeScript = `(function(){var d=document.documentElement;var t;try{t=localStorage.getItem('${themeKey}')}catch(e){}if(t?t==='light':matchMedia('(prefers-color-scheme: light)').matches)d.dataset.theme='light';try{if(sessionStorage.getItem('${introKey}'))d.dataset.intro='done';else sessionStorage.setItem('${introKey}','1')}catch(e){}})()`;

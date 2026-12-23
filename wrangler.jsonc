@@ -8,6 +8,9 @@
     { "pattern": "ndre.dev", "custom_domain": true },
     { "pattern": "www.ndre.dev", "custom_domain": true },
   ],
+  // Lets Cloudflare put a preview of each pull request online.
+  "previews": {},
+  "preview_urls": true,
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",

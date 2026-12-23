@@ -2,8 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { FullStop, Stop } from '@/lib/full-stop';
 import { prefersStill } from '@/lib/motion';
-import { copy, links, projects, site, studio, type Locale } from '@/lib/site';
+import {
+  copy,
+  email,
+  links,
+  projects,
+  sample,
+  site,
+  studio,
+  type Locale,
+} from '@/lib/site';
 import { ThemeToggle } from '@/lib/theme-toggle';
 import { toolPath, tools } from '@/lib/tools';
 import { useCopy } from '@/lib/use-copy';
@@ -57,50 +67,89 @@ function Text({ ghost, children }: { ghost: boolean; children: string }) {
   return ghost ? <span className="ghost" data-text={children} /> : children;
 }
 
-// A small "brew" tag after a tool that copies its install command. Both
-// labels share one grid cell, so the row never shifts when the label changes.
-// The label not on show is drawn by CSS (see Text), like the hidden language.
-function Brew({
-  command,
-  tool,
-  locale,
+// Text where the words between asterisks stand out.
+function Marked({ ghost, children }: { ghost: boolean; children: string }) {
+  return children.split('*').map((piece, i) => {
+    if (!piece) return null;
+    const text = <Text ghost={ghost}>{piece}</Text>;
+    return i % 2 ? (
+      <strong key={i}>{text}</strong>
+    ) : (
+      <span key={i}>{text}</span>
+    );
+  });
+}
+
+// The hidden language gets plain text, so there is only one link.
+function SampleLink({ ghost }: { ghost: boolean }) {
+  if (ghost) {
+    return (
+      <span className="work-sample">
+        <Text ghost>{sample.name}</Text>
+        <Stop />
+        <span className="entry-arrow" aria-hidden="true" />
+      </span>
+    );
+  }
+  return (
+    <a className="work-sample" href={sample.href} data-stop>
+      <span className="work-sample-name">{sample.name}</span>
+      <Stop />
+      <span className="entry-arrow" aria-hidden="true" />
+    </a>
+  );
+}
+
+// A small tag that copies some text: "brew" after a tool, "copy" after the
+// email address. Both labels share one grid cell, so the row never shifts when
+// the label changes. The label not on show is drawn by CSS (see Text), like the
+// hidden language.
+function CopyTag({
+  text,
+  label,
+  copied: done,
+  name,
   ghost,
+  className = '',
 }: {
-  command: string;
-  tool: string;
-  locale: Locale;
+  text: string;
+  label: string;
+  copied: string;
+  // For screen readers. It contains the visible label, so voice control works.
+  name: string;
   ghost: boolean;
+  className?: string;
 }) {
-  const { copied, copy: onCopy } = useCopy(command);
-  const t = copy[locale].install;
+  const { copied, copy: onCopy } = useCopy(text);
+  const tag = `tag ${className}`.trim();
 
   const labels = (
-    <span aria-hidden="true">
+    <span className="swap" aria-hidden="true">
       <span className={copied ? 'both-hidden' : undefined}>
-        <Text ghost={ghost || copied}>brew</Text>
+        <Text ghost={ghost || copied}>{label}</Text>
       </span>
       <span className={copied ? undefined : 'both-hidden'}>
-        <Text ghost={ghost || !copied}>{t.copied}</Text>
+        <Text ghost={ghost || !copied}>{done}</Text>
       </span>
     </span>
   );
 
   // The hidden language gets the tag's shape only, not a second button.
-  if (ghost) return <span className="brew">{labels}</span>;
+  if (ghost) return <span className={tag}>{labels}</span>;
 
   return (
     <>
       <button
         type="button"
-        className="brew"
+        className={tag}
         onClick={onCopy}
-        title={command}
-        aria-label={`${t.label} ${tool}: ${command}`}
+        title={text}
+        aria-label={name}
       >
         {labels}
       </button>
       <span className="sr-only" role="status">
-        {copied ? t.copied : ''}
+        {copied ? done : ''}
       </span>
     </>
   );
@@ -108,7 +157,7 @@ function Brew({
 
 // A small "repo" link after a tool, to its source on GitHub. It is a link, not
 // a button, so it stays on touch screens. The hidden language gets the shape
-// only, like Brew.
+// only, like CopyTag.
 function Repo({
   href,
   tool,
@@ -124,7 +173,7 @@ function Repo({
 
   if (ghost)
     return (
-      <span className="repo">
+      <span className="tag">
         <Text ghost>repo</Text>
       </span>
     );
@@ -132,13 +181,60 @@ function Repo({
   // The full name is for screen readers. It starts with the visible text, so
   // voice control ("click repo") still finds the link.
   return (
-    <a className="repo" href={href}>
+    <a className="tag" href={href}>
       repo
       <span className="sr-only">
         {' '}
         {t.before} {tool} {t.after}
       </span>
     </a>
+  );
+}
+
+// One line of a list: a name, a note, and small tags after them. With an
+// `href` it is a link, and the full stop comes to it (see lib/full-stop.tsx).
+// `inside` marks a page on this site, which gets a different arrow. The hidden
+// language has no real links, only their shape.
+function Row({
+  name,
+  note,
+  href,
+  inside,
+  ghost,
+  children,
+}: {
+  name: string;
+  note: string;
+  href?: string;
+  inside?: boolean;
+  ghost: boolean;
+  children?: React.ReactNode;
+}) {
+  const link = !!href && !ghost;
+  const Entry = link ? 'a' : 'span';
+  return (
+    <li className="row">
+      <Entry
+        className="entry"
+        href={link ? href : undefined}
+        data-stop={link || undefined}
+      >
+        <span className="entry-name">
+          <Text ghost={ghost}>{name}</Text>
+          {href && <Stop />}
+        </span>{' '}
+        <span className="entry-note">
+          <Text ghost={ghost}>{note}</Text>
+          {href && (
+            <span
+              className={inside ? 'entry-arrow inside' : 'entry-arrow'}
+              aria-hidden="true"
+            />
+          )}
+        </span>
+      </Entry>
+      {children && <span className="tags">{children}</span>}
+    </li>
   );
 }
 
@@ -193,6 +289,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
         <header className="bar">
           <span>ndre.dev</span>
           <div className="bar-links" style={part('bar-links')}>
+            <a href={t.work.href}>{t.work.label}</a>
             <a
               href={t.switchTo.href}
               onClick={onSwitch}
@@ -208,131 +305,158 @@ export function Home({ locale: initial }: { locale: Locale }) {
 
         <main className="main">
           <section className="intro">
-            <h1 className="name">
+            <h1 className="name" style={part('name')}>
               {site.handle}
               <span className="dot">.</span>
             </h1>
-            <p className="tagline" style={part('tagline')}>
-              <Both locale={locale} text={(l) => copy[l].tagline} />
+            <div className="lede" style={part('lede')}>
+              <p className="role">
+                <Both locale={locale} text={(l) => copy[l].role} />
+              </p>
+              <p className="tagline">
+                <Both locale={locale} text={(l) => copy[l].tagline} />
+              </p>
+            </div>
+            <p className="mail" style={part('mail')}>
+              <a href={`mailto:${email}`}>{email}</a>
+              <Both locale={locale}>
+                {(l, ghost) => (
+                  <CopyTag
+                    text={email}
+                    label={copy[l].email.copy}
+                    copied={copy[l].email.copied}
+                    name={`${copy[l].email.label} ${email}`}
+                    ghost={ghost}
+                  />
+                )}
+              </Both>
             </p>
           </section>
 
           <a className="studio" href={studio.href} style={part('studio')}>
-            <span className="studio-text">
-              {/* Plain images: the static export has no image optimiser. */}
+            <span className="studio-logo">
+              {/* Plain images: the static export has no image optimiser. The
+                  panel is the opposite of the page, so black shows on dark. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                className="studio-logo on-dark"
-                src="/dobrigado/dobrigado-logo-white-600.png"
+                className="on-dark"
+                src="/dobrigado/dobrigado-logo-ink.svg"
                 alt={studio.name}
-                width={600}
-                height={144}
+                width={520}
+                height={90}
               />
               {/* Not lazy: lazy loading starts the download late, and the logo
                   then pops in after the page has drawn. The file is small. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                className="studio-logo on-light"
-                src="/dobrigado/dobrigado-logo-navy-600.png"
+                className="on-light"
+                src="/dobrigado/dobrigado-logo-white.svg"
                 alt={studio.name}
-                width={600}
-                height={144}
+                width={520}
+                height={90}
               />
-              <span className="muted">
-                <Both locale={locale} text={(l) => copy[l].studioNote} />
-              </span>
+            </span>
+            <span className="studio-note">
+              <Both locale={locale} text={(l) => copy[l].studioNote} />
             </span>
             <span className="studio-arrow" aria-hidden="true">
               <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                viewBox="0 0 22 22"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
+                strokeWidth="2.25"
               >
-                <path d="M7 17 17 7M9 7h8v8" />
+                <path d="M1 21 20.5 1.5M4 1.5h16.5V18" />
               </svg>
             </span>
           </a>
 
-          <ul className="projects" aria-label={t.projectsLabel}>
-            {projects.map((project, i) => (
-              <li
-                key={project.name}
-                className="project"
-                style={
-                  {
-                    '--i': i,
-                    viewTransitionName: `project-${i}`,
-                  } as React.CSSProperties
-                }
-              >
-                <a className="entry" href={project.href}>
-                  <Both locale={locale}>
-                    {(l, ghost) => (
-                      <>
-                        <span className="entry-name">
-                          <Text ghost={ghost}>{project.name}</Text>
-                        </span>
-                        <span className="muted">
-                          <Text ghost={ghost}>{` · ${project.note[l]}`}</Text>
-                        </span>
-                        <span className="entry-arrow" aria-hidden="true" />
-                      </>
-                    )}
-                  </Both>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <section className="tools" style={part('tools')}>
-            <h2 className="tools-label">
-              <Both locale={locale} text={(l) => copy[l].toolsLabel} />
+          {/* Each list swaps at once. Each language lays out on its own, so a
+              note that wraps in one language never leaves a blank line in the
+              middle of the other. */}
+          <section className="section" id="work" style={part('work')}>
+            <h2 className="label">
+              <Both locale={locale} text={(l) => copy[l].work.label} />
             </h2>
-            {/* The whole list swaps at once. Each language lays out on its own,
-                so a note that wraps in one language never leaves a blank line
-                in the other. Nothing above the list moves. */}
             <Both locale={locale} block>
               {(l, ghost) => (
-                <ul className="tools-list">
-                  {tools.map((tool) => {
-                    // The hidden copy has no real links, only their shape.
-                    const Entry = ghost ? 'span' : 'a';
-                    return (
-                      <li key={tool.name}>
-                        <Entry
-                          className="entry"
-                          href={ghost ? undefined : toolPath(l, tool.slug)}
-                        >
-                          <span className="entry-name">
-                            <Text ghost={ghost}>{tool.name}</Text>
-                          </span>
-                          <span className="muted">
-                            <Text ghost={ghost}>{` · ${tool.note[l]}`}</Text>
-                          </span>
-                          <span className="entry-arrow" aria-hidden="true" />
-                        </Entry>
-                        {tool.install && (
-                          <Brew
-                            command={tool.install}
-                            tool={tool.name}
-                            locale={l}
-                            ghost={ghost}
-                          />
-                        )}
-                        <Repo
-                          href={tool.repo}
-                          tool={tool.name}
-                          locale={l}
+                <>
+                  <div className="work-lines">
+                    {copy[l].work.lines.map((line) => (
+                      <p key={line}>
+                        <Marked ghost={ghost}>{line}</Marked>
+                      </p>
+                    ))}
+                  </div>
+                  <p className="work-fine">
+                    <Text ghost={ghost}>{copy[l].work.stack}</Text>
+                  </p>
+                  <p className="work-fine">
+                    <Text ghost={ghost}>{`${copy[l].work.sample} `}</Text>
+                    <SampleLink ghost={ghost} />
+                  </p>
+                </>
+              )}
+            </Both>
+          </section>
+
+          <section className="section" style={part('projects')}>
+            <h2 className="label">
+              <Both locale={locale} text={(l) => copy[l].projectsLabel} />
+            </h2>
+            <Both locale={locale} block>
+              {(l, ghost) => (
+                <ul className="rows">
+                  {projects.map((project) => (
+                    <Row
+                      key={project.name}
+                      name={project.name}
+                      note={project.note[l]}
+                      href={project.href}
+                      ghost={ghost}
+                    />
+                  ))}
+                </ul>
+              )}
+            </Both>
+          </section>
+
+          <section className="section" style={part('tools')}>
+            <h2 className="label">
+              <Both locale={locale} text={(l) => copy[l].toolsLabel} />
+            </h2>
+            <Both locale={locale} block>
+              {(l, ghost) => (
+                <ul className="rows rows-small">
+                  {tools.map((tool) => (
+                    <Row
+                      key={tool.name}
+                      name={tool.name}
+                      note={tool.note[l]}
+                      href={toolPath(l, tool.slug)}
+                      inside
+                      ghost={ghost}
+                    >
+                      {tool.install && (
+                        <CopyTag
+                          className="brew"
+                          text={tool.install}
+                          label="brew"
+                          copied={copy[l].install.copied}
+                          name={`${copy[l].install.label} ${tool.name}: ${tool.install}`}
                           ghost={ghost}
                         />
-                      </li>
-                    );
-                  })}
+                      )}
+                      <Repo
+                        href={tool.repo}
+                        tool={tool.name}
+                        locale={l}
+                        ghost={ghost}
+                      />
+                    </Row>
+                  ))}
                 </ul>
               )}
             </Both>
@@ -354,6 +478,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
             <Both locale={locale} text={(l) => copy[l].location} />
           </span>
         </footer>
+        <FullStop />
       </div>
     </>
   );

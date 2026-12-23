@@ -14,14 +14,24 @@ type Copy = {
   lang: string;
   path: string;
   ogLocale: string;
+  role: string;
   tagline: string;
   location: string;
   title: string;
   description: string;
   studioNote: string;
   linksLabel: string;
+  work: {
+    label: string;
+    href: string;
+    // Words between asterisks stand out.
+    lines: string[];
+    stack: string;
+    sample: string;
+  };
   projectsLabel: string;
   toolsLabel: string;
+  email: { copy: string; copied: string; label: string };
   install: { copied: string; label: string };
   repo: { before: string; after: string };
   theme: { toLight: string; toDark: string };
@@ -33,14 +43,28 @@ export const copy: Record<Locale, Copy> = {
     lang: 'en',
     path: '/',
     ogLocale: 'en_GB',
+    role: 'senior shopify engineer in manchester',
     tagline: 'makes things',
     location: 'manchester, uk',
-    title: `${site.name} · developer in Manchester`,
-    description: `${site.name}, developer in Manchester. Runs Dobrigado, a Shopify studio.`,
-    studioNote: 'my shopify studio in manchester',
+    title: `${site.name} · senior Shopify engineer in Manchester`,
+    description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for contract work.`,
+    studioNote: 'my studio. shopify stores, apps and integrations',
     linksLabel: 'Links',
-    projectsLabel: 'Projects',
+    work: {
+      label: 'work',
+      href: '/#work',
+      lines: [
+        '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group with eight stores.',
+        'i built a *react native shopping app* and released it to real shoppers on ios and android, from one codebase. i also moved four stores from woocommerce to shopify. earlier, 30+ client stores at an agency.',
+        '*available now for contract work*, remote or hybrid from manchester.',
+      ],
+      stack:
+        'works with liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
+      sample: 'code sample:',
+    },
+    projectsLabel: 'projects',
     toolsLabel: 'small tools',
+    email: { copy: 'copy', copied: 'copied', label: 'Copy' },
     install: {
       copied: 'copied',
       label: 'Copy the install command for',
@@ -58,14 +82,28 @@ export const copy: Record<Locale, Copy> = {
     lang: 'pt-BR',
     path: '/pt-br',
     ogLocale: 'pt_BR',
-    tagline: 'faz coisas',
+    role: 'dev shopify sênior em manchester',
+    tagline: 'cria coisas',
     location: 'manchester, reino unido',
-    title: `${site.name} · dev em Manchester`,
-    description: `${site.name}, dev em Manchester. À frente da Dobrigado, um estúdio de Shopify.`,
-    studioNote: 'meu estúdio shopify, manchester',
+    title: `${site.name} · dev Shopify sênior em Manchester`,
+    description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para contratos.`,
+    studioNote: 'meu estúdio. lojas, apps e integrações shopify',
     linksLabel: 'Links',
-    projectsLabel: 'Projetos',
+    work: {
+      label: 'trabalho',
+      href: '/pt-br#work',
+      lines: [
+        '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico com oito lojas.',
+        'criei um *app de compras em react native* e lancei para clientes reais no ios e no android, com uma única base de código. também migrei quatro lojas do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
+        '*disponível agora para contratos*, remoto ou híbrido em manchester.',
+      ],
+      stack:
+        'trabalha com liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
+      sample: 'código de exemplo:',
+    },
+    projectsLabel: 'projetos',
     toolsLabel: 'ferramentas',
+    email: { copy: 'copiar', copied: 'copiado', label: 'Copiar' },
     install: {
       copied: 'copiado',
       label: 'Copiar o comando de instalação do',
@@ -81,18 +119,14 @@ type Link = { label: string; short: string; href: string };
 // LinkedIn shows once its URL is set. X can join later.
 const linkedin = 'https://www.linkedin.com/in/andreguglielmi';
 
+// Andre's own address on this domain. Shown under his name and in the footer.
+export const email = 'a@ndre.dev';
+
 // Shown in the footer, in this order.
 export const links: Link[] = [
-  // Andre's own address on this domain.
-  { label: 'a@ndre.dev', short: 'email', href: 'mailto:a@ndre.dev' },
+  { label: email, short: 'email', href: `mailto:${email}` },
   { label: 'GitHub', short: 'gh', href: 'https://github.com/ndre-dev' },
   { label: 'LinkedIn', short: 'in', href: linkedin },
-  // Andre's Shopify work history, on the studio site.
-  {
-    label: 'Work history',
-    short: 'work',
-    href: 'https://www.dobrigado.com/andre',
-  },
 ].filter((link) => link.href);
 
 export const studio = {
@@ -102,17 +136,13 @@ export const studio = {
 
 // What Andre is working on now. Names stay the same in both languages; only
 // the notes change.
-type Project = { name: string; note: Record<Locale, string>; href: string };
+export type Project = {
+  name: string;
+  note: Record<Locale, string>;
+  href: string;
+};
 
 export const projects: Project[] = [
-  {
-    name: 'fancy it',
-    note: {
-      en: 'booking links for small businesses, soon',
-      pt: 'links de reserva para negócios, em breve',
-    },
-    href: 'https://www.dobrigado.com/fancy-it',
-  },
   {
     name: 'pqp',
     note: {
@@ -122,3 +152,9 @@ export const projects: Project[] = [
     href: 'https://pqp.gg',
   },
 ];
+
+// The public code sample, linked in the work section.
+export const sample = {
+  name: 'shopify-order-sync-aws',
+  href: 'https://github.com/ndre-dev/shopify-order-sync-aws',
+};

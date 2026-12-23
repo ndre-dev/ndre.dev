@@ -1,27 +1,54 @@
-/* Dark is the default. The toggle in the bar sets data-theme="light". */
+/* Black, white and one aqua, flat. The first visit follows the device (see
+   lib/theme.ts), and the toggle in the bar sets data-theme="light".
+
+   --aqua is for the big full stop and the text selection. On white it is too
+   pale to read (1.6:1), so anything small, or to read, uses --accent.
+
+   The Dobrigado panel is always the opposite of the page: a light panel on
+   the dark page, a dark one on the light page.
+
+   Dark is a soft black with an off-white, so the big name does not glare.
+   Light is plain white with a deeper black. */
+:root {
+  --bg: #171717;
+  --fg: #f3f3f3;
+  --muted: #a6a6a6;
+  --line: #343434;
+  --accent: #a3d6d3;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #5c5c5c;
+  --line: #dedede;
+  --accent: #27696a;
+}
+
+.studio {
+  --bg: #f3f3f3;
+  --fg: #171717;
+  --accent: #27696a;
+}
+
+:root[data-theme='light'] .studio {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --accent: #a3d6d3;
+}
+
 :root {
   color-scheme: dark;
-  --bg: #0b1526;
-  --fg: #eef1f6;
-  --muted: #9aa6ba;
-  --line: #22304a;
-  --accent: #ff6f91;
-  --accent-ink: #0b1526;
-  /* Strength of the background glow and film grain. */
-  --glow: 9%;
-  --grain: 0.09;
+  --aqua: #a3d6d3;
+  /* Focus rings sit on the page, also around the panel. */
+  --focus: #a3d6d3;
+  --mono: var(--font-mono), ui-monospace, monospace;
+  --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f8fb;
-  --fg: #0b1526;
-  --muted: #56627a;
-  --line: #dde2ec;
-  --accent: #c8204f;
-  --accent-ink: #ffffff;
-  --glow: 6%;
-  --grain: 0.07;
+  --focus: #27696a;
 }
 
 *,
@@ -36,6 +63,21 @@ body {
   color: var(--fg);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 a {
@@ -43,24 +85,24 @@ a {
   text-decoration: none;
 }
 
-/* Only on devices with a real pointer. On phones a tap would leave the
-   underline stuck on the link. */
-@media (hover: hover) and (pointer: fine) {
-  a:hover,
-  .theme-toggle:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--accent);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--aqua);
+  color: #0a0a0a;
 }
 
 .muted {
@@ -77,220 +119,94 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* A soft pink glow behind the name. It stays put while the page scrolls. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 70vmax 55vmax at 22% 18%,
-    color-mix(in srgb, var(--accent) var(--glow), transparent),
-    transparent 70%
-  );
-}
-
-/* Film grain over the whole page, on top of the glow. A still noise
-   texture, drawn once by the browser from the SVG below. It sits under the
-   page content. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .page {
   position: relative;
-  z-index: 1;
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 56px clamp(16px, 5vw, 72px) 72px;
+  padding: 44px clamp(16px, 5vw, 56px) 60px;
   display: flex;
   flex-direction: column;
-  gap: 64px;
-}
-
-/* The site name on the left, the language and theme switches on the right. */
-.bar {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* The rule under the bar. A pseudo-element, so the intro can draw it in. */
-.bar::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--fg);
-  transform-origin: left;
-}
-
-.bar-links {
-  display: flex;
-  gap: 24px;
-}
-
-/* Contact links on the left, the location on the right. On narrow screens
-   the location moves under the links. */
-.foot {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding-top: 14px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* The rule above the footer, matching the one under the header. */
-.foot::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: var(--fg);
-}
-
-.foot-links {
-  display: flex;
-  gap: 24px;
-}
-
-/* Keep the location at the right edge, also when it wraps under the links.
-   Its box fits the longer language, so the text aligns right inside it. */
-.foot > :last-child {
-  margin-left: auto;
-  text-align: right;
+  gap: 40px;
 }
 
 .main {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: clamp(60px, 7.4vw, 88px);
 }
 
-.intro {
+/* The bar and the footer: small mono text on a rule that spans the page. The
+   links have tall, invisible padding, so they are easy to tap. */
+.bar,
+.foot {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 24px 40px;
-}
-
-.name {
-  flex: 999 1 520px;
-  margin: 0;
-  /* Fills about 80% of the width on phones, tablets and the Duo unfolded,
-     up to the desktop size. */
-  font-size: clamp(80px, 22vw, 176px);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.06em;
-}
-
-.dot {
-  color: var(--accent);
-}
-
-.tagline {
-  flex: 1 1 200px;
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 22px;
+  justify-content: space-between;
+  gap: 0 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
   color: var(--muted);
 }
 
-.studio {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 0;
-  border-top: 2px solid var(--fg);
-  border-bottom: 2px solid var(--fg);
+.bar {
+  /* The big name's text box is taller than its letters and reaches up over the
+     bar. Keep the links on top, or they cannot be clicked. */
+  z-index: 1;
+  flex-wrap: nowrap;
 }
 
-.studio:hover {
-  text-decoration: none;
+/* The rules. Pseudo-elements, so the intro can draw the first one in. */
+.bar::after,
+.foot::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--fg);
+  transform-origin: left;
 }
 
-.studio-text,
-.studio-arrow {
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+.bar::after {
+  bottom: 0;
 }
 
-.studio-arrow {
-  display: flex;
-  flex-shrink: 0;
-  overflow: hidden;
-  margin-right: 4px;
+.foot::before {
+  top: 0;
 }
 
-.studio-text .muted {
-  transition: color 0.3s;
-}
-
-.studio-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  font-size: 17px;
-}
-
-/* The PNG carries the brand's clear space, so it needs no extra margin.
-   Transparent text hides the alt text that Firefox shows while the image
-   loads, so the logo never flashes as small text first. Screen readers still
-   read it. */
-.studio-logo {
+.bar > :first-child,
+.bar a,
+.foot a,
+.foot > :last-child,
+.theme-toggle {
   display: block;
-  width: auto;
-  height: 44px;
-  color: transparent;
+  padding: 12px 0;
 }
 
-/* Show the logo file that matches the theme: white on dark, navy on light. */
-.studio-logo.on-light,
-:root[data-theme='light'] .studio-logo.on-dark {
-  display: none;
+.bar-links,
+.foot-links {
+  display: flex;
+  gap: 24px;
 }
 
-:root[data-theme='light'] .studio-logo.on-light {
-  display: block;
+.foot {
+  margin-top: clamp(24px, 5vw, 64px);
+}
+
+/* Keep the location at the right edge. Its box fits the longer language, so
+   the text aligns right inside it. */
+.foot > :last-child {
+  margin-left: auto;
+  text-align: right;
 }
 
 .theme-toggle {
   /* Room for the longest label ("escuro"), so the links never move. */
   min-width: 6ch;
-  text-align: left;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  text-align: right;
 }
 
 /* Name the theme the button switches to. */
@@ -299,140 +215,468 @@ body::after {
   display: none;
 }
 
-.projects {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 19px;
+/* The name sets the measure: it fills the page from edge to edge, and the full
+   stop ends exactly where the rules end. --fit is the width of the word and
+   its full stop in em, so a different word needs a different number. */
+.intro {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(24px, 3.4vw, 36px);
 }
 
-.project {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+.name {
+  --fit: 2.86;
+  font-size: 30vw;
+  font-size: calc(100cqw / var(--fit));
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  /* The first letter has space built in. Pull its edge onto the margin. */
+  margin-left: -0.03em;
 }
 
-.project:last-child {
-  border-bottom: 0;
+/* The full stop is a drawn circle, not a glyph, so it is round. It dips a hair under the baseline, as round letters do.
+   The real "." is still there to read and copy. */
+.dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.05em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--aqua);
+  vertical-align: -0.012em;
+  color: transparent;
+  forced-color-adjust: none;
+}
+
+.lede {
+  display: grid;
+  gap: 6px;
+}
+
+.role {
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  font-family: var(--mono);
+  font-size: clamp(15px, 1.7vw, 18px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.mail {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+.mail .both {
+  align-items: baseline;
+}
+
+.mail a {
+  padding: 10px 0;
+  margin: -10px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 720px) {
+  .intro {
+    grid-template-columns: 1fr auto;
+    align-items: first baseline;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+  }
+
+  /* The address and its tag end at the right edge, in line with the first
+     words on the left. */
+  .mail {
+    line-height: 1.6;
+  }
+
+  .mail .both,
+  .mail .swap {
+    justify-items: end;
+  }
+}
+
+/* Dobrigado: a flat panel in the opposite colours of the page. */
+.studio {
+  --logo: clamp(38px, 7vw, 74px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(20px, 4vw, 44px) 16px;
+  align-items: end;
+  padding: clamp(20px, 3.6vw, 40px);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Transparent text hides the alt text that Firefox shows while the image
+   loads, so the logo never flashes as small text first. Screen readers still
+   read it. */
+.studio-logo {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: transparent;
+}
+
+.studio-logo img {
+  display: block;
+  width: auto;
+  height: var(--logo);
+}
+
+.studio-logo .on-light,
+:root[data-theme='light'] .studio-logo .on-dark {
+  display: none;
+}
+
+:root[data-theme='light'] .studio-logo .on-light {
+  display: block;
+}
+
+.studio-note {
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.studio-arrow {
+  display: flex;
+  overflow: hidden;
+}
+
+/* Lists: projects and small tools share one shape. Names stand in one
+   column and notes in the next. On phones the note goes under the name. */
+.section {
+  scroll-margin-top: 32px;
+}
+
+.label {
+  margin-bottom: 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* Work: a short paragraph, so only the things you can open look like rows.
+   The facts stand out and the rest is quiet. */
+.work-lines {
+  display: grid;
+  gap: 0.7em;
+  max-width: 27em;
+  margin-bottom: clamp(24px, 3vw, 32px);
+  font-size: clamp(21px, 2.7vw, 30px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.work-lines strong {
+  font-weight: inherit;
+  color: var(--fg);
+}
+
+.work-fine {
+  max-width: 62ch;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.work-sample {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--fg);
+}
+
+.work-sample-name {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+}
+
+.rows {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
 }
 
 .entry {
-  display: inline-block;
+  flex: 1;
+  display: grid;
+  gap: 2px 24px;
+  padding: 12px 0;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
-/* Small open-source tools: a quieter list under the projects. It sits
-   closer to the projects than the page's usual gap. */
-.tools {
-  margin-top: -24px;
+.entry-name {
+  font-weight: 500;
 }
 
-.tools-label {
-  margin: 0 0 12px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
-  font-weight: 400;
+.entry-note {
   color: var(--muted);
+  text-wrap: pretty;
 }
 
-.tools-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+@media (min-width: 720px) {
+  .entry {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+/* The quieter list of small tools: closer together, no rules between them. */
+.rows-small {
+  padding-top: 10px;
+}
+
+.rows-small .row {
+  border-top: 0;
+}
+
+.rows-small .entry {
+  padding: 7px 0;
   font-size: 15px;
 }
 
-/* "brew" after a tool copies its install command. "repo" links to its source.
-   Both sit past the hover arrow and stay quiet until pointed at. Only "brew"
-   is hidden on touch screens, where a Homebrew command is no use. */
-.brew,
-.repo {
-  margin-left: 22px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--muted);
-  opacity: 0.7;
-  cursor: pointer;
-  transition:
-    color 0.3s,
-    opacity 0.3s;
+/* A link with only a name. */
+.entry-solo {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: inherit;
 }
 
-.brew > span {
+/* Where the full stop lands on a link. It always takes its space, so nothing
+   moves when it arrives. */
+.stop {
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.12em;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  forced-color-adjust: none;
+}
+
+/* The circle that marks a link (see lib/full-stop.tsx). It comes out of the
+   pointer and goes back into it. The full stop after the name stays put. */
+.flyer {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform-origin: 0 0;
+  visibility: hidden;
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+
+.stop-away .flyer {
+  visibility: visible;
+}
+
+/* The arrow after a note: out of the site, or further into it. Drawn with CSS
+   so copied text never includes it. The space is one that cannot break, so
+   the arrow never wraps onto a line of its own. */
+.entry-arrow::before {
+  content: '\00a0\2197\fe0e';
+}
+
+.entry-arrow.inside::before {
+  content: '\00a0\2192';
+}
+
+.entry-note,
+.entry-arrow,
+.studio-arrow,
+.bar a,
+.foot a,
+.tag {
+  transition: color 0.2s;
+}
+
+.tool-links .entry-arrow {
+  color: var(--muted);
+}
+
+/* The tags after a tool or the email address. "brew" and "copy" copy text,
+   "repo" is a link. */
+.tags {
+  display: flex;
+  gap: 16px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* Two labels in one grid cell, so the tag never changes size. */
+.swap {
   display: inline-grid;
 }
 
-.brew > span > * {
+.swap > * {
   grid-area: 1 / 1;
 }
 
-.brew:focus-visible,
-.repo:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* A Homebrew command is no use on a touch screen. */
+@media (hover: none) {
+  .tag.brew {
+    display: none;
+  }
+}
+
+/* Without JavaScript these buttons do nothing. */
+@media (scripting: none) {
+  .theme-toggle,
+  button.tag,
+  .mail .both {
+    display: none;
+  }
+}
+
+/* Hover, only on devices with a real pointer: on phones a tap would leave it
+   stuck. Keyboard focus gets the same look. */
+@media (hover: hover) and (pointer: fine) {
+  .bar a:hover,
+  .foot a:hover,
+  .theme-toggle:hover {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  .tag:hover {
+    color: var(--accent);
+  }
+
+  .mail a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  a.entry:hover .entry-note,
+  a.entry:hover .entry-arrow {
+    color: var(--fg);
+  }
+
+  a.entry:hover .stop,
+  .work-sample:hover .stop {
+    opacity: 1;
+  }
+
+  .studio:hover .studio-arrow {
+    color: var(--accent);
+  }
+
+  .studio:hover .studio-arrow svg {
+    animation: arrow-through 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+.studio:focus-visible .studio-arrow {
+  color: var(--accent);
+}
+
+.studio:focus-visible .studio-arrow svg {
+  animation: arrow-through 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+a.entry:focus-visible .entry-note,
+a.entry:focus-visible .entry-arrow {
+  color: var(--fg);
+}
+
+a.entry:focus-visible .stop,
+.work-sample:focus-visible .stop {
   opacity: 1;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .brew:hover,
-  .repo:hover {
-    color: var(--accent);
-    opacity: 1;
+/* When the full stop itself is on its way, do not draw a second one. */
+@media (prefers-reduced-motion: no-preference) {
+  .stop-flies a.entry .stop,
+  .stop-flies .work-sample .stop {
+    opacity: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-/* "repo" is a link, so cancel the global link underline on hover. Colour is
-   the only hover cue, as with "brew". */
-.repo:hover {
-  text-decoration: none;
-}
-
-/* After "brew", "repo" only needs a small gap. */
-.brew ~ .repo {
-  margin-left: 12px;
-}
-
-@media (hover: none) {
-  .brew {
-    display: none;
+/* The arrow leaves at the top right and comes back from the bottom left. */
+@keyframes arrow-through {
+  45% {
+    transform: translate(110%, -110%);
   }
-
-  /* With "brew" gone, "repo" is first and clears the arrow again. */
-  .brew ~ .repo {
-    margin-left: 22px;
+  46% {
+    transform: translate(-110%, 110%);
   }
 }
 
-/* Tool pages (see lib/tool-page.tsx). The tool name is longer than "andre",
-   so it is drawn smaller, with its note on the line under it. Text keeps a
-   readable line length. */
+/* Tool pages (see lib/tool-page.tsx). The name is quieter than "andre", and the
+   note sits on the line under it. */
 .name-tool {
-  flex-basis: 100%;
-  font-size: clamp(64px, 16vw, 144px);
+  font-size: clamp(64px, 18vw, 168px);
+}
+
+.name-tool + .tagline {
+  grid-column: 1 / -1;
+  font-size: clamp(17px, 2vw, 21px);
 }
 
 .tool {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  max-width: 640px;
+  display: grid;
+  gap: 48px 56px;
 }
 
 .tool-about {
-  font-size: 19px;
+  display: grid;
+  gap: 16px;
+  max-width: 34em;
+  font-size: clamp(17px, 1.9vw, 19px);
   line-height: 1.5;
-}
-
-.tool-about p {
-  margin: 0;
-}
-
-.tool-about p + p {
-  margin-top: 16px;
+  text-wrap: pretty;
 }
 
 .tool-shot {
@@ -441,29 +685,55 @@ body::after {
   height: auto;
 }
 
+.tool-parts {
+  display: grid;
+  gap: 40px;
+}
+
+/* The words on the left, the screenshot beside them. */
+@media (min-width: 900px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .tool-shot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .tool-parts {
+    grid-column: 1;
+  }
+}
+
 .tool-part {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
-.tool-part p {
-  margin: 0;
+.tool-part .label {
+  margin-bottom: 8px;
 }
 
-.tool-part > * + * {
-  margin-top: 12px;
-}
-
-.tool-part .tools-label + * {
-  margin-top: 0;
+.tool-part > p + p,
+.tool-part > .command + p,
+.tool-part > ol + p {
+  margin-top: 14px;
 }
 
 .tool-steps {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 8px;
-  margin: 0;
   padding-left: 20px;
+}
+
+.tool-steps li {
+  overflow-wrap: anywhere;
+}
+
+.tool-steps li::marker {
+  color: var(--muted);
 }
 
 /* The install command in a box, with its copy button on the right. */
@@ -472,15 +742,30 @@ body::after {
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 16px;
+  padding: 6px 16px;
   border: 1px solid var(--line);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  border-radius: 12px;
+  font-family: var(--mono);
   font-size: 14px;
 }
 
 .command-text {
+  padding: 6px 0;
   font: inherit;
   overflow-wrap: anywhere;
+}
+
+/* Small enough on phones to keep the command on one line. */
+@media (max-width: 480px) {
+  .command {
+    gap: 12px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .command .tag {
+    font-size: inherit;
+  }
 }
 
 /* Drawn with CSS so a hand-made selection never includes it. */
@@ -489,40 +774,15 @@ body::after {
   color: var(--muted);
 }
 
-.command-copy {
+.command .tag {
   flex-shrink: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.3s;
 }
 
-.command-copy > span {
-  display: inline-grid;
-}
-
-.command-copy > span > * {
-  grid-area: 1 / 1;
-}
-
-.command-copy:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .command-copy:hover {
-    color: var(--accent);
-  }
-}
-
-/* Project links draw their own underline and show an arrow on hover. */
-.entry:hover {
-  text-decoration: none;
+/* 404: fills the page like "andre", so the full stop stays in its corner on
+   the way back home. */
+.name-404 {
+  --fit: 2.115;
+  margin-left: -0.02em;
 }
 
 /* Both languages sit in the same grid cell; only the current one shows (see
@@ -538,6 +798,7 @@ body::after {
 
 .both-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .both-hidden {
@@ -550,158 +811,29 @@ body::after {
   content: attr(data-text);
 }
 
-.entry-name {
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px
-    no-repeat;
-  transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* Drawn with CSS so copied text never includes it. */
-.entry-arrow::before {
-  content: '\2197';
-}
-
-/* No width or margin of its own, so a hidden arrow never wraps onto an empty
-   line after a long note. A relative offset draws it just past the text. */
-.entry-arrow {
-  display: inline-block;
-  position: relative;
-  left: 6px;
-  width: 0;
-  white-space: nowrap;
-  color: var(--accent);
-  opacity: 0;
-  transform: translate(-4px, 4px);
-  transition:
-    opacity 0.3s,
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.entry .muted {
-  transition: color 0.3s;
-}
-
-/* Hover effects for mouse users. Keyboard focus gets the same look. */
-@media (hover: hover) and (pointer: fine) {
-  .studio:hover .studio-text {
-    transform: translateX(12px);
-  }
-
-  .studio:hover .studio-text .muted {
-    color: var(--fg);
-  }
-
-  .studio:hover .studio-arrow svg {
-    color: var(--accent);
-    animation: arrow-through 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .entry:hover .entry-name {
-    background-size: 100% 1px;
-  }
-
-  .entry:hover .entry-arrow {
-    opacity: 1;
-    transform: none;
-  }
-
-  .entry:hover .muted {
-    color: var(--fg);
-  }
-}
-
-.studio:focus-visible .studio-text {
-  transform: translateX(12px);
-}
-
-.entry:focus-visible .entry-name {
-  background-size: 100% 1px;
-}
-
-.entry:focus-visible .entry-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-/* The arrow leaves at the top right and comes back from the bottom left. */
-@keyframes arrow-through {
-  45% {
-    transform: translate(120%, -120%);
-  }
-  46% {
-    transform: translate(-120%, 120%);
-  }
-}
-
-@media (max-width: 480px) {
-  .page {
-    gap: 48px;
-    padding-top: 32px;
-  }
-
-  .projects {
-    font-size: 17px;
-  }
-}
-
-/* Intro. Plays once per visit (see lib/theme.ts) and is over in under a
-   second: short fades with small movements. With fill-mode backwards, each
-   element returns to its normal style when its animation ends. */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
+/* Intro. Plays once per visit (see lib/theme.ts) and is over in under a second.
+   The words are there from the first frame. The rule draws in and the full
+   stop lands last. */
 @keyframes draw {
   from {
     transform: scaleX(0);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-intro='done']) .bar > * {
-    animation: fade 0.4s backwards;
+@keyframes land {
+  from {
+    transform: translateY(-0.5em);
+    opacity: 0;
   }
+}
 
+@media (prefers-reduced-motion: no-preference) {
   :root:not([data-intro='done']) .bar::after {
     animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) backwards;
   }
 
-  :root:not([data-intro='done']) .name {
-    animation: fade 0.6s backwards;
-  }
-
-  :root:not([data-intro='done']) .tagline {
-    animation: fade 0.4s 0.25s backwards;
-  }
-
-  :root:not([data-intro='done']) .studio {
-    animation: fade-up 0.5s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  :root:not([data-intro='done']) .tools {
-    animation: fade-up 0.5s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  :root:not([data-intro='done']) .tool {
-    animation: fade-up 0.5s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  :root:not([data-intro='done']) .foot {
-    animation: fade-up 0.5s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
-  :root:not([data-intro='done']) .project {
-    animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    animation-delay: calc(0.35s + var(--i) * 50ms);
+  :root:not([data-intro='done']) .name .dot {
+    animation: land 0.35s 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
   }
 }
 
@@ -759,14 +891,32 @@ body::after {
   animation-duration: 0.35s;
 }
 
-/* Opening the other language's page directly: cross-fade, name stays. */
+/* Opening another page of the site: the text cross-fades, and the full stop
+   travels from where it is to the new heading. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
-  .name {
-    view-transition-name: name;
+  .name .dot,
+  .stop-away .flyer {
+    view-transition-name: stop;
+  }
+
+  .stop-away .name .dot {
+    view-transition-name: none;
+  }
+
+  ::view-transition-group(stop) {
+    z-index: 1;
+    animation-duration: 0.45s;
+    animation-timing-function: var(--settle);
+  }
+
+  ::view-transition-old(stop),
+  ::view-transition-new(stop) {
+    width: 100%;
+    height: 100%;
   }
 }
 

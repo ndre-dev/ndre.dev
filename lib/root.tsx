@@ -3,7 +3,7 @@
 
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { copy, links, site, studio, type Locale } from '@/lib/site';
+import { copy, email, links, site, studio, type Locale } from '@/lib/site';
 import { themeColour, themeScript } from '@/lib/theme';
 import '@/app/globals.css';
 
@@ -44,20 +44,26 @@ export function metadataFor(locale: Locale): Metadata {
   };
 }
 
-// Tells search engines who the page is about, in their structured format.
+// Tells search engines the site's name and who the page is about, in their
+// structured format.
 export function StructuredData({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const website = {
+    '@type': 'WebSite',
+    name: 'ndre.dev',
+    alternateName: site.name,
+    url: `${site.url}/`,
+  };
   const person = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
     url: `${site.url}${t.path === '/' ? '' : t.path}`,
     description: t.description,
     jobTitle:
-      locale === 'en' ? 'Shopify technical lead' : 'Líder técnico de Shopify',
+      locale === 'en' ? 'Senior Shopify engineer' : 'Dev Shopify sênior',
     homeLocation: { '@type': 'Place', name: 'Manchester, UK' },
     knowsLanguage: ['en', 'pt-BR'],
-    email: 'mailto:a@ndre.dev',
+    email: `mailto:${email}`,
     sameAs: links
       .filter((link) => link.href.startsWith('https://'))
       .map((link) => link.href),
@@ -65,7 +71,10 @@ export function StructuredData({ locale }: { locale: Locale }) {
     worksFor: { '@type': 'Organization', name: studio.name, url: studio.href },
   };
   // Escape "<" so the JSON can never close the script tag early.
-  const json = JSON.stringify(person).replace(/</g, '\\u003c');
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [website, person],
+  }).replace(/</g, '\\u003c');
   return (
     <script
       type="application/ld+json"
@@ -75,8 +84,11 @@ export function StructuredData({ locale }: { locale: Locale }) {
 }
 
 export const viewport: Viewport = {
-  // The theme toggle updates this when a visitor picks light.
-  themeColor: themeColour.dark,
+  // The theme toggle updates these when a visitor picks a theme.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: themeColour.light },
+    { media: '(prefers-color-scheme: dark)', color: themeColour.dark },
+  ],
 };
 
 export function RootHtml({

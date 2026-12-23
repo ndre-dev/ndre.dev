@@ -9,9 +9,11 @@ function isLight() {
 }
 
 function syncThemeColour() {
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', isLight() ? themeColour.light : themeColour.dark);
+  const colour = isLight() ? themeColour.light : themeColour.dark;
+  // There is one tag per device setting. The visitor's choice wins in both.
+  for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
+    tag.setAttribute('content', colour);
+  }
 }
 
 // Timing curve for the circle that reveals the new theme. It maps time to

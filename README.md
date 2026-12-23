@@ -17,6 +17,10 @@ Copy, links and projects live in `lib/site.ts`. The small tools live in `lib/too
 
 - To change page copy, edit both languages in `copy`.
 - To show LinkedIn, set `linkedin` to the profile URL.
+- Each tool has a `search` title and description in `lib/tools.ts`, for search engines and shared links.
+- Tool pictures are WebP, at twice their drawn size. To convert one: `cwebp -q 90 -sharp_yuv -metadata icc in.png -o public/tools/name.webp`.
+- To change the work section, edit `work` in `copy`. Words between asterisks stand out. The code sample link is `sample`. Use facts only. Do not add employers, clients, dates or job titles held elsewhere.
+- To change the email address, edit `email`. The page, the footer, the share image and the search data all use it.
 - To add a project, add an entry to `projects`. Give the note in both languages. Project names do not change.
 - To add a tool, add an entry to `tools` and its screenshot to `public/tools/`. The tool gets its own page, share image and sitemap entry.
 - Keep employers and clients generic. Do not name agencies, contracts or client brands.
@@ -30,19 +34,37 @@ Copy, links and projects live in `lib/site.ts`. The small tools live in `lib/too
 | Routes: English and Portuguese                        | `app/(en)/`, `app/(pt)/pt-br/`                          |
 | Fonts, metadata, structured data for search engines   | `lib/root.tsx`                                          |
 | 404 page                                              | `app/global-not-found.tsx`                              |
-| Colours, themes, glow, film grain, intro, hover       | `app/globals.css`                                       |
-| Tab icon, home screen icon, web app manifest          | `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts` |
+| Colours, themes, type, lists, intro, hover            | `app/globals.css`                                       |
+| The full stop that moves to links                     | `lib/full-stop.tsx`                                     |
+| Tab icon, home screen icon, web app manifest          | `app/icon.svg`, `app/apple-icon.tsx`, `app/manifest.ts` |
 | Share images, one per page and language               | `lib/og.tsx`                                            |
 | Fonts for the generated images (OFL licence included) | `assets/fonts/`                                         |
 | Dobrigado logo                                        | `public/dobrigado/`                                     |
 | Tool screenshots                                      | `public/tools/`                                         |
 | Security and caching headers                          | `public/_headers`                                       |
 
-The page opens in dark mode. The "light" button in the top bar switches themes, and the browser remembers the choice. `lib/theme.ts` and `lib/theme-toggle.tsx` hold the theme code.
+The first visit follows the device's light or dark setting. Without JavaScript the page is dark. The button in the top bar switches themes, and the browser remembers the choice. `lib/theme.ts` and `lib/theme-toggle.tsx` hold the theme code.
 
-The Dobrigado logo files are copies from the Dobrigado repo (`public/brand/`). The page shows the white file on dark and the navy file on light. Do not recolour or retype it.
+## Design
 
-The page loads the `-600.png` files. They are the same logos at 600px wide, compressed. If the logo changes, make them again from the full-size files with `sharp` (resize to 600px wide, palette PNG). Browsers cache the logo files for a week, so give a changed logo a new file name.
+The site is related to the Dobrigado site but does not share its design system.
+
+- Colour: dark mode is a soft black `#171717` with off-white `#f3f3f3`. Light mode is white with black `#0a0a0a`. Both use one aqua `#a3d6d3`, the same as Dobrigado. The background is flat. On white, the aqua is too pale to read (1.6:1), so use `--aqua` for the big full stop only. Use `--accent` (`#27696a` on white) for small full stops, text, underlines and focus rings.
+- Places to change a colour: `app/globals.css` (page), `lib/theme.ts` (browser bar, manifest), `lib/mark.tsx` (share images), `app/icon.svg` (icons).
+- Name: "andre." fills the page from edge to edge. `--fit` in `app/globals.css` is the width of the word in em. If the word, font or letter spacing changes, measure it again.
+- Full stop: round. The one after the name never moves. A small one marks the link a visitor points at or tabs to. It comes out of the pointer and goes back into it. When a link opens another page of this site, it moves to that page's heading. To include a link, add `data-stop` to it and put a `<Stop />` inside. The Dobrigado panel has none, because its logo already ends in a full stop. With reduced motion or no JavaScript, it does not move.
+- Tab icon: "a." on a black tile, or on a white tile when the device is in dark mode. The home screen icon is made from the same file.
+- Corners: 16px on the Dobrigado panel, 12px on the command box.
+- Work: a short paragraph, not a list. Rows are only for things a visitor can open.
+- Lists: projects and tools use the same row: name, then note. An arrow marks a link: `↗` leaves the site, `→` stays on it.
+
+## Dobrigado logo
+
+The logo files `dobrigado-logo-ink.svg` and `dobrigado-logo-white.svg` are copies of the masters in `~/Dev/personal/brand/assets/logo/`. The panel is always the opposite colour of the page, so dark mode shows the ink file and light mode shows the white one. Do not recolour or retype the logo.
+
+Browsers cache the logo files for a week, so give a changed logo a new file name.
+
+The older `dobrigado-logo-*.png` files are not used.
 
 ## Headers
 

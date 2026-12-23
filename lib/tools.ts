@@ -11,6 +11,9 @@ export type Tool = {
   name: string;
   // The app's own name, for page titles and search engines.
   title: string;
+  // The page title and the description that search engines show. Keep the
+  // title under 60 characters and the description under 155.
+  search: Record<Locale, { title: string; description: string }>;
   // The short line in the home page list, lower case like the rest of it.
   note: Text;
   // Paragraphs at the top of the tool page.
@@ -35,6 +38,18 @@ export const tools: Tool[] = [
     slug: 'trickle',
     name: 'trickle',
     title: 'Trickle',
+    search: {
+      en: {
+        title: 'Trickle: MacBook charging watts in the menu bar',
+        description:
+          'See how many watts your MacBook is charging at, live in the menu bar. Trickle warns you when the charger is not keeping up. Free, for macOS.',
+      },
+      pt: {
+        title: 'Trickle: watts de carga do MacBook na barra de menus',
+        description:
+          'Veja quantos watts o seu MacBook está recebendo, ao vivo na barra de menus. O Trickle avisa quando o carregador não dá conta. Grátis, para macOS.',
+      },
+    },
     note: {
       en: 'charging wattage in the menu bar',
       pt: 'watts de carga na barra de menus',
@@ -56,7 +71,7 @@ export const tools: Tool[] = [
     },
     repo: 'https://github.com/ndre-dev/Trickle',
     shot: {
-      src: '/tools/trickle.png',
+      src: '/tools/trickle.webp',
       width: 830,
       height: 650,
       alt: {
@@ -71,6 +86,18 @@ export const tools: Tool[] = [
     slug: 'unghost',
     name: 'unghost',
     title: 'Unghost',
+    search: {
+      en: {
+        title: 'Unghost: clear extra Claude icons from the Mac Dock',
+        description:
+          'Unghost clears the extra Claude and T3 Code icons that agents leave in the Mac Dock, in one click. Your pinned icon stays. Free, for macOS.',
+      },
+      pt: {
+        title: 'Unghost: tire os ícones extras do Claude do Dock',
+        description:
+          'O Unghost tira do Dock os ícones extras do Claude e do T3 Code que os agentes deixam, com um clique. O ícone fixo fica. Grátis, para macOS.',
+      },
+    },
     note: {
       en: 'clears ghost claude icons from the dock',
       pt: 'tira ícones fantasma do claude do dock',
@@ -96,7 +123,7 @@ export const tools: Tool[] = [
     },
     repo: 'https://github.com/ndre-dev/Unghost',
     shot: {
-      src: '/tools/unghost.png',
+      src: '/tools/unghost.webp',
       width: 434,
       height: 342,
       alt: {
@@ -111,6 +138,18 @@ export const tools: Tool[] = [
     slug: 'glance',
     name: 'glance',
     title: 'Glance',
+    search: {
+      en: {
+        title: 'Glance: GitHub screenshots in a modal, for Firefox',
+        description:
+          'Glance opens GitHub pull request and issue screenshots in a modal, not a new tab, so you keep your place. Free, for Firefox and Zen.',
+      },
+      pt: {
+        title: 'Glance: screenshots do GitHub num modal, para Firefox',
+        description:
+          'O Glance abre os screenshots de pull requests e issues do GitHub num modal, sem abrir outra aba. Grátis, para Firefox e Zen.',
+      },
+    },
     note: {
       en: 'pr screenshots in a modal, for firefox',
       pt: 'screenshots de pr num modal, firefox',
@@ -140,7 +179,7 @@ export const tools: Tool[] = [
     needs: { en: 'Firefox or Zen.', pt: 'Firefox ou Zen.' },
     repo: 'https://github.com/ndre-dev/Glance',
     shot: {
-      src: '/tools/glance.png',
+      src: '/tools/glance.webp',
       width: 1042,
       height: 804,
       alt: {
