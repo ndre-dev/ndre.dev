@@ -47,7 +47,7 @@ export const copy: Record<Locale, Copy> = {
     tagline: 'makes things',
     location: 'manchester, uk',
     title: `${site.name} · senior Shopify engineer in Manchester`,
-    description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for contract work.`,
+    description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for permanent or contract work.`,
     studioNote: 'my studio. shopify stores, apps and integrations',
     linksLabel: 'Links',
     work: {
@@ -56,7 +56,7 @@ export const copy: Record<Locale, Copy> = {
       lines: [
         '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group with eight stores.',
         'i built a *react native shopping app* and released it to real shoppers on ios and android, from one codebase. i also moved four stores from woocommerce to shopify. earlier, 30+ client stores at an agency.',
-        '*available now for contract work*, remote or hybrid from manchester.',
+        '*available now for permanent or contract work*, remote or hybrid from manchester.',
       ],
       stack:
         'works with liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
@@ -86,7 +86,7 @@ export const copy: Record<Locale, Copy> = {
     tagline: 'cria coisas',
     location: 'manchester, reino unido',
     title: `${site.name} · dev Shopify sênior em Manchester`,
-    description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para contratos.`,
+    description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para emprego fixo ou contratos.`,
     studioNote: 'meu estúdio. lojas, apps e integrações shopify',
     linksLabel: 'Links',
     work: {
@@ -95,7 +95,7 @@ export const copy: Record<Locale, Copy> = {
       lines: [
         '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico com oito lojas.',
         'criei um *app de compras em react native* e lancei para clientes reais no ios e no android, com uma única base de código. também migrei quatro lojas do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
-        '*disponível agora para contratos*, remoto ou híbrido em manchester.',
+        '*disponível agora para emprego fixo ou contratos*, remoto ou híbrido em manchester.',
       ],
       stack:
         'trabalha com liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
@@ -146,8 +146,8 @@ export const projects: Project[] = [
   {
     name: 'pqp',
     note: {
-      en: 'open-source voice and text chat',
-      pt: 'chat de voz e texto open source',
+      en: 'open-source voice, screen sharing and chat. co-built, 1,200+ commits',
+      pt: 'voz, tela e chat, open source. feito em parceria, 1.200+ commits',
     },
     href: 'https://pqp.gg',
   },
