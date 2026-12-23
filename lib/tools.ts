@@ -176,7 +176,10 @@ export const tools: Tool[] = [
         'Em about:addons, abra o menu da engrenagem, escolha Instalar extensão a partir de arquivo e selecione o arquivo.',
       ],
     },
-    needs: { en: 'Firefox or Zen.', pt: 'Firefox ou Zen.' },
+    needs: {
+      en: 'Zen, or Firefox Developer Edition, Nightly or ESR. Standard Firefox ignores the setting in step one.',
+      pt: 'Zen, ou Firefox Developer Edition, Nightly ou ESR. O Firefox comum ignora a configuração do primeiro passo.',
+    },
     repo: 'https://github.com/ndre-dev/Glance',
     shot: {
       src: '/tools/glance.webp',
