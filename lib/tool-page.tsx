@@ -15,8 +15,7 @@ const other = (locale: Locale): Locale => (locale === 'en' ? 'pt' : 'en');
 
 export function toolMetadata(locale: Locale, tool: Tool): Metadata {
   const t = copy[locale];
-  const title = `${tool.title} · ndre.dev`;
-  const description = tool.about[locale][0];
+  const { title, description } = tool.search[locale];
   const path = toolPath(locale, tool.slug);
   return {
     title,

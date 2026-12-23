@@ -44,11 +44,17 @@ export function metadataFor(locale: Locale): Metadata {
   };
 }
 
-// Tells search engines who the page is about, in their structured format.
+// Tells search engines the site's name and who the page is about, in their
+// structured format.
 export function StructuredData({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const website = {
+    '@type': 'WebSite',
+    name: 'ndre.dev',
+    alternateName: site.name,
+    url: `${site.url}/`,
+  };
   const person = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
     url: `${site.url}${t.path === '/' ? '' : t.path}`,
@@ -65,7 +71,10 @@ export function StructuredData({ locale }: { locale: Locale }) {
     worksFor: { '@type': 'Organization', name: studio.name, url: studio.href },
   };
   // Escape "<" so the JSON can never close the script tag early.
-  const json = JSON.stringify(person).replace(/</g, '\\u003c');
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [website, person],
+  }).replace(/</g, '\\u003c');
   return (
     <script
       type="application/ld+json"
