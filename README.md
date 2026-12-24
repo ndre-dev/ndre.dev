@@ -59,11 +59,9 @@ The site is related to the Dobrigado site but does not share its design system.
 
 ## Dobrigado logo
 
-The logo files `dobrigado-logo-ink.svg` and `dobrigado-logo-white.svg` are copies of the masters in `~/Dev/personal/brand/assets/logo/`. The panel is always the opposite colour of the page, so dark mode shows the ink file and light mode shows the white one. Do not recolour or retype the logo.
+The logo files `dobrigado-logo-ink.svg` and `dobrigado-logo-white.svg` are copies. The masters are in a separate brand repository. The panel is always the opposite colour of the page, so dark mode shows the ink file and light mode shows the white one. Do not recolour or retype the logo.
 
 Browsers cache the logo files for a week, so give a changed logo a new file name.
-
-The older `dobrigado-logo-*.png` files are not used.
 
 ## Headers
 
