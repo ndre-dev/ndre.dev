@@ -19,11 +19,10 @@ Copy, links and projects live in `lib/site.ts`. The small tools live in `lib/too
 - To show LinkedIn, set `linkedin` to the profile URL.
 - Each tool has a `search` title and description in `lib/tools.ts`, for search engines and shared links.
 - Tool pictures are WebP, at twice their drawn size. To convert one: `cwebp -q 90 -sharp_yuv -metadata icc in.png -o public/tools/name.webp`.
-- To change the work section, edit `work` in `copy`. Words between asterisks stand out. The code sample link is `sample`. Use facts only. Do not add employers, clients, dates or job titles held elsewhere.
+- To change the work section, edit `work` in `copy`. Words between asterisks stand out. The code sample link is `sample`.
 - To change the email address, edit `email`. The page, the footer, the share image and the search data all use it.
 - To add a project, add an entry to `projects`. Give the note in both languages. Project names do not change.
 - To add a tool, add an entry to `tools` and its screenshot to `public/tools/`. The tool gets its own page, share image and sitemap entry.
-- Keep employers and clients generic. Do not name agencies, contracts or client brands.
 
 ## Files
 
