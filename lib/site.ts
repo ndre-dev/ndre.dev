@@ -16,7 +16,6 @@ type Copy = {
   ogLocale: string;
   role: string;
   tagline: string;
-  location: string;
   title: string;
   description: string;
   studioNote: string;
@@ -32,7 +31,8 @@ type Copy = {
   projectsLabel: string;
   toolsLabel: string;
   email: { copy: string; copied: string; label: string };
-  install: { copied: string; label: string };
+  // `label` starts with the visible text, so voice control finds the button.
+  install: { copy: string; copied: string; label: string };
   repo: { before: string; after: string };
   theme: { toLight: string; toDark: string };
   switchTo: { label: string; short: string; lang: string; href: string };
@@ -45,7 +45,6 @@ export const copy: Record<Locale, Copy> = {
     ogLocale: 'en_GB',
     role: 'senior shopify engineer in manchester',
     tagline: 'makes things',
-    location: 'manchester, uk',
     title: `${site.name} · senior Shopify engineer in Manchester`,
     description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for permanent or contract work.`,
     studioNote: 'my studio. shopify stores, apps and integrations',
@@ -66,8 +65,9 @@ export const copy: Record<Locale, Copy> = {
     toolsLabel: 'small tools',
     email: { copy: 'copy', copied: 'copied', label: 'Copy' },
     install: {
+      copy: 'copy command',
       copied: 'copied',
-      label: 'Copy the install command for',
+      label: 'Copy command to install',
     },
     repo: { before: 'Source code for', after: 'on GitHub' },
     theme: { toLight: 'light', toDark: 'dark' },
@@ -84,7 +84,6 @@ export const copy: Record<Locale, Copy> = {
     ogLocale: 'pt_BR',
     role: 'dev shopify sênior em manchester',
     tagline: 'cria coisas',
-    location: 'manchester, reino unido',
     title: `${site.name} · dev Shopify sênior em Manchester`,
     description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para emprego fixo ou contratos.`,
     studioNote: 'meu estúdio. lojas, apps e integrações shopify',
@@ -105,8 +104,9 @@ export const copy: Record<Locale, Copy> = {
     toolsLabel: 'ferramentas',
     email: { copy: 'copiar', copied: 'copiado', label: 'Copiar' },
     install: {
+      copy: 'copiar comando',
       copied: 'copiado',
-      label: 'Copiar o comando de instalação do',
+      label: 'Copiar comando para instalar o',
     },
     repo: { before: 'Código do', after: 'no GitHub' },
     theme: { toLight: 'claro', toDark: 'escuro' },
@@ -114,7 +114,7 @@ export const copy: Record<Locale, Copy> = {
   },
 };
 
-type Link = { label: string; short: string; href: string };
+type Link = { label: string; href: string };
 
 // LinkedIn shows once its URL is set. X can join later.
 const linkedin = 'https://www.linkedin.com/in/andreguglielmi';
@@ -124,9 +124,9 @@ export const email = 'a@ndre.dev';
 
 // Shown in the footer, in this order.
 export const links: Link[] = [
-  { label: email, short: 'email', href: `mailto:${email}` },
-  { label: 'GitHub', short: 'gh', href: 'https://github.com/ndre-dev' },
-  { label: 'LinkedIn', short: 'in', href: linkedin },
+  { label: 'email', href: `mailto:${email}` },
+  { label: 'github', href: 'https://github.com/ndre-dev' },
+  { label: 'linkedin', href: linkedin },
 ].filter((link) => link.href);
 
 export const studio = {

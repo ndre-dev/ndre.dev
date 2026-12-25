@@ -100,8 +100,8 @@ function SampleLink({ ghost }: { ghost: boolean }) {
   );
 }
 
-// A small tag that copies some text: "brew" after a tool, "copy" after the
-// email address. Both labels share one grid cell, so the row never shifts when
+// A small tag that copies some text: "copy command" after a tool, "copy"
+// after the email address. Both labels share one grid cell, so the row never shifts when
 // the label changes. The label not on show is drawn by CSS (see Text), like the
 // hidden language.
 function CopyTag({
@@ -443,7 +443,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
                         <CopyTag
                           className="brew"
                           text={tool.install}
-                          label="brew"
+                          label={copy[l].install.copy}
                           copied={copy[l].install.copied}
                           name={`${copy[l].install.label} ${tool.name}: ${tool.install}`}
                           ghost={ghost}
@@ -466,17 +466,11 @@ export function Home({ locale: initial }: { locale: Locale }) {
         <footer className="foot" style={part('foot')}>
           <nav aria-label={t.linksLabel} className="foot-links">
             {links.map((link) => (
-              // The full name is for screen readers. It starts with the visible
-              // text, so voice control ("click gh") still finds the link.
               <a key={link.href} href={link.href}>
-                {link.short}
-                <span className="sr-only"> {link.label}</span>
+                {link.label}
               </a>
             ))}
           </nav>
-          <span>
-            <Both locale={locale} text={(l) => copy[l].location} />
-          </span>
         </footer>
         <FullStop />
       </div>

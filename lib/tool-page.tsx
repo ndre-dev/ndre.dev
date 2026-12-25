@@ -180,12 +180,10 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
           <nav aria-label={t.linksLabel} className="foot-links">
             {links.map((link) => (
               <a key={link.href} href={link.href}>
-                {link.short}
-                <span className="sr-only"> {link.label}</span>
+                {link.label}
               </a>
             ))}
           </nav>
-          <span>{t.location}</span>
         </footer>
         <FullStop />
       </div>
