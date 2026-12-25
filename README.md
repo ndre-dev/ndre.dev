@@ -53,6 +53,7 @@ The site is related to the Dobrigado site but does not share its design system.
 - Name: "andre." fills the page from edge to edge. `--fit` in `app/globals.css` is the width of the word in em. If the word, font or letter spacing changes, measure it again.
 - Full stop: round. The one after the name never moves. A small one marks the link a visitor points at or tabs to. It comes out of the pointer and goes back into it. When a link opens another page of this site, it moves to that page's heading. To include a link, add `data-stop` to it and put a `<Stop />` inside. The Dobrigado panel has none, because its logo already ends in a full stop. With reduced motion or no JavaScript, it does not move.
 - Tab icon: "a." on a black tile, or on a white tile when the device is in dark mode. The home screen icon is made from the same file.
+- Text sizes: five, set as `--text-*` in `app/globals.css`. Use one of them for new text. Only the big names and the install command have their own sizes.
 - Corners: 16px on the Dobrigado panel, 12px on the command box.
 - Work: a short paragraph, not a list. Rows are only for things a visitor can open.
 - Lists: projects and tools use the same row: name, then note. An arrow marks a link: `↗` leaves the site, `→` stays on it.

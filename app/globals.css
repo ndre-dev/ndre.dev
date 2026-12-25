@@ -44,6 +44,12 @@
   --focus: #a3d6d3;
   --mono: var(--font-mono), ui-monospace, monospace;
   --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Every text size, apart from the big names and the install command. */
+  --text-small: 13px;
+  --text-list: 15px;
+  --text-body: 17px;
+  --text-mid: clamp(17px, 2vw, 21px);
+  --text-big: clamp(19px, 2.7vw, 30px);
 }
 
 :root[data-theme='light'] {
@@ -145,7 +151,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 0 24px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 20px;
   color: var(--muted);
 }
@@ -180,7 +186,6 @@ button:focus-visible {
 .bar > :first-child,
 .bar a,
 .foot a,
-.foot > :last-child,
 .theme-toggle {
   display: block;
   padding: 12px 0;
@@ -194,13 +199,6 @@ button:focus-visible {
 
 .foot {
   margin-top: clamp(24px, 5vw, 64px);
-}
-
-/* Keep the location at the right edge. Its box fits the longer language, so
-   the text aligns right inside it. */
-.foot > :last-child {
-  margin-left: auto;
-  text-align: right;
 }
 
 .theme-toggle {
@@ -257,7 +255,7 @@ button:focus-visible {
 }
 
 .role {
-  font-size: clamp(19px, 2.5vw, 27px);
+  font-size: var(--text-big);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -265,7 +263,7 @@ button:focus-visible {
 
 .tagline {
   font-family: var(--mono);
-  font-size: clamp(15px, 1.7vw, 18px);
+  font-size: var(--text-body);
   line-height: 1.4;
   color: var(--muted);
 }
@@ -275,7 +273,7 @@ button:focus-visible {
   align-items: baseline;
   gap: 16px;
   font-family: var(--mono);
-  font-size: clamp(17px, 2vw, 21px);
+  font-size: var(--text-mid);
 }
 
 .mail .both {
@@ -352,7 +350,7 @@ button:focus-visible {
 }
 
 .studio-note {
-  font-size: clamp(16px, 1.8vw, 19px);
+  font-size: var(--text-body);
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -371,7 +369,7 @@ button:focus-visible {
 .label {
   margin-bottom: 16px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--text-small);
   font-weight: 400;
   line-height: 20px;
   color: var(--muted);
@@ -384,7 +382,7 @@ button:focus-visible {
   gap: 0.7em;
   max-width: 27em;
   margin-bottom: clamp(24px, 3vw, 32px);
-  font-size: clamp(21px, 2.7vw, 30px);
+  font-size: var(--text-big);
   font-weight: 500;
   line-height: 1.32;
   letter-spacing: -0.025em;
@@ -400,7 +398,7 @@ button:focus-visible {
 .work-fine {
   max-width: 62ch;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 22px;
   color: var(--muted);
 }
@@ -436,7 +434,7 @@ button:focus-visible {
   display: grid;
   gap: 2px 24px;
   padding: 12px 0;
-  font-size: 17px;
+  font-size: var(--text-body);
   line-height: 1.45;
 }
 
@@ -466,7 +464,7 @@ button:focus-visible {
 
 .rows-small .entry {
   padding: 7px 0;
-  font-size: 15px;
+  font-size: var(--text-list);
 }
 
 /* A link with only a name. */
@@ -534,7 +532,7 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* The tags after a tool or the email address. "brew" and "copy" copy text,
+/* The tags after a tool or the email address. The copy tags copy text,
    "repo" is a link. */
 .tags {
   display: flex;
@@ -545,7 +543,7 @@ button:focus-visible {
   display: inline-block;
   padding: 8px 0;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 20px;
   color: var(--muted);
 }
@@ -662,7 +660,7 @@ a.entry:focus-visible .stop,
 
 .name-tool + .tagline {
   grid-column: 1 / -1;
-  font-size: clamp(17px, 2vw, 21px);
+  font-size: var(--text-mid);
 }
 
 .tool {
@@ -674,7 +672,7 @@ a.entry:focus-visible .stop,
   display: grid;
   gap: 16px;
   max-width: 34em;
-  font-size: clamp(17px, 1.9vw, 19px);
+  font-size: var(--text-body);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -708,7 +706,7 @@ a.entry:focus-visible .stop,
 }
 
 .tool-part {
-  font-size: 16px;
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 
