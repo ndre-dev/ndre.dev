@@ -7,6 +7,7 @@ import { CopyCommand } from '@/lib/copy-command';
 import { FullStop, Stop } from '@/lib/full-stop';
 import { copy, links, site, type Locale } from '@/lib/site';
 import { ThemeToggle } from '@/lib/theme-toggle';
+import { ToolVideo } from '@/lib/tool-video';
 import { toolCopy, toolPath, tools, type Tool } from '@/lib/tools';
 
 export const toolParams = () => tools.map((tool) => ({ tool: tool.slug }));
@@ -114,17 +115,28 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
               ))}
             </div>
 
-            {/* A retina screenshot, drawn at half its pixel size. Plain image:
-                the static export has no image optimiser. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="tool-shot"
-              src={tool.shot.src}
-              alt={tool.shot.alt[locale]}
-              width={tool.shot.width}
-              height={tool.shot.height}
-              style={{ width: tool.shot.width / 2 }}
-            />
+            {tool.video ? (
+              <ToolVideo
+                src={tool.video.src}
+                poster={tool.shot.src}
+                alt={tool.video.alt[locale]}
+                width={tool.shot.width}
+                height={tool.shot.height}
+                labels={l}
+              />
+            ) : (
+              // A retina screenshot, drawn at half its pixel size. Plain image:
+              // the static export has no image optimiser.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="tool-shot"
+                src={tool.shot.src}
+                alt={tool.shot.alt[locale]}
+                width={tool.shot.width}
+                height={tool.shot.height}
+                style={{ width: tool.shot.width / 2 }}
+              />
+            )}
 
             <div className="tool-parts">
               <section className="tool-part">

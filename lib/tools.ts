@@ -26,6 +26,9 @@ export type Tool = {
   repo: string;
   // A retina screenshot, drawn at half its pixel size.
   shot: { src: string; width: number; height: number; alt: Text };
+  // A silent demo that plays in place of the screenshot, at the same size. The
+  // screenshot must be its first frame.
+  video?: { src: string; alt: Text };
   // For search engines.
   category: string;
   platform: string;
@@ -134,6 +137,13 @@ export const tools: Tool[] = [
         pt: 'Um screenshot de pull request aberto no modal do Glance, no GitHub.',
       },
     },
+    video: {
+      src: '/tools/glance.mp4',
+      alt: {
+        en: 'Silent demo: a click on a screenshot in a GitHub pull request opens it in the Glance modal. The arrow shows the next one. The close button goes back to the same place on the page.',
+        pt: 'Demo sem som: um clique num screenshot de um pull request do GitHub abre a imagem no modal do Glance. A seta mostra a próxima. O botão de fechar volta para o mesmo lugar da página.',
+      },
+    },
     category: 'BrowserApplication',
     platform: 'Firefox',
   },
@@ -152,6 +162,9 @@ export const toolCopy: Record<
     copy: string;
     copied: string;
     copyLabel: string;
+    play: string;
+    pause: string;
+    video: string;
     home: string;
   }
 > = {
@@ -166,6 +179,9 @@ export const toolCopy: Record<
     copy: 'copy',
     copied: 'copied',
     copyLabel: 'Copy the install command',
+    play: 'play',
+    pause: 'pause',
+    video: 'the demo',
     home: 'Back to the home page',
   },
   pt: {
@@ -179,6 +195,9 @@ export const toolCopy: Record<
     copy: 'copiar',
     copied: 'copiado',
     copyLabel: 'Copiar o comando de instalação',
+    play: 'reproduzir',
+    pause: 'pausar',
+    video: 'a demo',
     home: 'Voltar para a página inicial',
   },
 };
