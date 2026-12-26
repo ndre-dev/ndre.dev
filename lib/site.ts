@@ -15,7 +15,6 @@ type Copy = {
   path: string;
   ogLocale: string;
   role: string;
-  tagline: string;
   title: string;
   description: string;
   studioNote: string;
@@ -44,7 +43,6 @@ export const copy: Record<Locale, Copy> = {
     path: '/',
     ogLocale: 'en_GB',
     role: 'senior shopify engineer in manchester',
-    tagline: 'makes things',
     title: `${site.name} · senior Shopify engineer in Manchester`,
     description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for permanent or contract work.`,
     studioNote: 'my studio. shopify stores, apps and integrations',
@@ -83,7 +81,6 @@ export const copy: Record<Locale, Copy> = {
     path: '/pt-br',
     ogLocale: 'pt_BR',
     role: 'dev shopify sênior em manchester',
-    tagline: 'cria coisas',
     title: `${site.name} · dev Shopify sênior em Manchester`,
     description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para emprego fixo ou contratos.`,
     studioNote: 'meu estúdio. lojas, apps e integrações shopify',

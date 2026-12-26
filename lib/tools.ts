@@ -112,19 +112,19 @@ export const tools: Tool[] = [
     },
     steps: {
       en: [
-        'Open about:config and set xpinstall.signatures.required to false. Mozilla has not signed Glance yet, and Firefox and Zen refuse unsigned add-ons.',
+        'Open about:config and set xpinstall.signatures.required to false. Mozilla has not signed Glance yet, and Firefox and Zen refuse unsigned add-ons. This turns the check off for every add-on, not only Glance.',
         'Download Glance.xpi from the latest release.',
         'In about:addons, open the gear menu, choose Install Add-on From File and pick the file.',
       ],
       pt: [
-        'Abra about:config e mude xpinstall.signatures.required para false. A Mozilla ainda não assinou o Glance, e o Firefox e o Zen recusam extensões sem assinatura.',
+        'Abra about:config e mude xpinstall.signatures.required para false. A Mozilla ainda não assinou o Glance, e o Firefox e o Zen recusam extensões sem assinatura. Isso desliga a verificação para todas as extensões, não só o Glance.',
         'Baixe o Glance.xpi da versão mais recente.',
         'Em about:addons, abra o menu da engrenagem, escolha Instalar extensão a partir de arquivo e selecione o arquivo.',
       ],
     },
     needs: {
-      en: 'Zen, or Firefox Developer Edition, Nightly or ESR. Standard Firefox ignores the setting in step one.',
-      pt: 'Zen, ou Firefox Developer Edition, Nightly ou ESR. O Firefox comum ignora a configuração do primeiro passo.',
+      en: 'Zen, or Firefox Developer Edition, Nightly or ESR, version 142 or later. Standard Firefox ignores the setting in step one.',
+      pt: 'Zen, ou Firefox Developer Edition, Nightly ou ESR, versão 142 ou mais recente. O Firefox comum ignora a configuração do primeiro passo.',
     },
     repo: 'https://github.com/ndre-dev/Glance',
     shot: {
@@ -164,7 +164,7 @@ export const toolCopy: Record<
     source: 'source on github',
     releases: 'releases',
     other:
-      'Homebrew installs the app and lets it open straight away. You can also download the latest release or build it from source.',
+      'Homebrew installs the app and lets it open straight away. You can also build it from source or download the latest release. macOS blocks the downloaded app the first time, because Apple has not notarised it. To allow it, go to System Settings, Privacy & Security, and click Open Anyway.',
     copy: 'copy',
     copied: 'copied',
     copyLabel: 'Copy the install command',
@@ -177,7 +177,7 @@ export const toolCopy: Record<
     source: 'código no github',
     releases: 'versões',
     other:
-      'O Homebrew instala o app e deixa ele abrir na hora. Você também pode baixar a versão mais recente ou compilar o código.',
+      'O Homebrew instala o app e deixa ele abrir na hora. Você também pode compilar o código ou baixar a versão mais recente. O macOS bloqueia o app baixado na primeira vez, porque a Apple ainda não o notarizou. Para liberar, vá em Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.',
     copy: 'copiar',
     copied: 'copiado',
     copyLabel: 'Copiar o comando de instalação',

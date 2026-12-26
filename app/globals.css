@@ -197,6 +197,14 @@ button:focus-visible {
   gap: 24px;
 }
 
+/* Keep the full name on one line on the smallest phones. */
+@media (max-width: 359px) {
+  .bar,
+  .bar-links {
+    column-gap: 12px;
+  }
+}
+
 .foot {
   margin-top: clamp(24px, 5vw, 64px);
 }
@@ -219,6 +227,8 @@ button:focus-visible {
 .intro {
   container-type: inline-size;
   display: grid;
+  /* Not wider than the page, so the text wraps even if the name grows. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3.4vw, 36px);
 }
 
@@ -229,7 +239,10 @@ button:focus-visible {
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
-  white-space: nowrap;
+  /* Only breaks when a visitor widens the text spacing. The margin on the right
+     gives a little room, so rounding never breaks it. */
+  overflow-wrap: anywhere;
+  margin-right: -0.08em;
   /* The first letter has space built in. Pull its edge onto the margin. */
   margin-left: -0.03em;
 }
@@ -249,23 +262,11 @@ button:focus-visible {
   forced-color-adjust: none;
 }
 
-.lede {
-  display: grid;
-  gap: 6px;
-}
-
 .role {
   font-size: var(--text-big);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
-}
-
-.tagline {
-  font-family: var(--mono);
-  font-size: var(--text-body);
-  line-height: 1.4;
-  color: var(--muted);
 }
 
 .mail {
@@ -291,7 +292,7 @@ button:focus-visible {
 
 @media (min-width: 720px) {
   .intro {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: first baseline;
   }
 
@@ -658,9 +659,12 @@ a.entry:focus-visible .stop,
   font-size: clamp(64px, 18vw, 168px);
 }
 
-.name-tool + .tagline {
+.tool-note {
   grid-column: 1 / -1;
+  font-family: var(--mono);
   font-size: var(--text-mid);
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .tool {
@@ -915,6 +919,55 @@ a.entry:focus-visible .stop,
   ::view-transition-new(stop) {
     width: 100%;
     height: 100%;
+  }
+}
+
+/* High contrast mode replaces backgrounds. Keep the panel's own colours, or its
+   logo vanishes, and keep the rules. */
+@media (forced-colors: active) {
+  .studio,
+  .bar::after,
+  .foot::before {
+    forced-color-adjust: none;
+  }
+
+  .bar::after,
+  .foot::before {
+    background: CanvasText;
+  }
+}
+
+/* Print: always dark text, as browsers leave out the backgrounds. */
+@media print {
+  :root,
+  :root .studio,
+  :root[data-theme='light'] .studio {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #5c5c5c;
+    --line: #dedede;
+    --accent: #27696a;
+    color-scheme: light;
+  }
+
+  :root .studio-logo .on-dark,
+  :root[data-theme='light'] .studio-logo .on-dark {
+    display: block;
+  }
+
+  :root .studio-logo .on-light,
+  :root[data-theme='light'] .studio-logo .on-light {
+    display: none;
+  }
+
+  .studio {
+    padding-inline: 0;
+  }
+
+  .dot,
+  .bar::after,
+  .foot::before {
+    print-color-adjust: exact;
   }
 }
 
