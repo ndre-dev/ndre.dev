@@ -104,7 +104,7 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: Tool }) {
               {tool.name}
               <span className="dot">.</span>
             </h1>
-            <p className="tagline">{tool.note[locale]}</p>
+            <p className="tool-note">{tool.note[locale]}</p>
           </section>
 
           <div className="tool">

@@ -174,6 +174,12 @@ export function FullStop() {
     const onBlur = (event: FocusEvent) => {
       if (link && link === linkAt(event.target)) onLeave();
     };
+    // The link moved. If it still has the keyboard focus, mark it again.
+    const onResize = () => {
+      hide();
+      const next = linkAt(document.activeElement);
+      if (next?.matches(':focus-visible')) goTo(next, true);
+    };
     // The page can come back from the browser's cache mid-flight.
     const onShow = (event: PageTransitionEvent) => {
       if (event.persisted) hide();
@@ -186,7 +192,7 @@ export function FullStop() {
     document.addEventListener('focusin', onFocus);
     document.addEventListener('focusout', onBlur);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', hide);
+    window.addEventListener('resize', onResize);
     window.addEventListener('pageshow', onShow);
     return () => {
       hide();
@@ -197,7 +203,7 @@ export function FullStop() {
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('focusout', onBlur);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', hide);
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('pageshow', onShow);
     };
   }, []);

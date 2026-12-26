@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { FullStop, Stop } from '@/lib/full-stop';
-import { prefersStill } from '@/lib/motion';
+import { keepClicks, prefersStill } from '@/lib/motion';
 import {
   copy,
   email,
@@ -243,24 +243,39 @@ const localeOf = (path: string): Locale =>
 
 export function Home({ locale: initial }: { locale: Locale }) {
   const [locale, setLocale] = useState(initial);
+  const latest = useRef<ViewTransition>(undefined);
+  // The language asked for last. An animated switch shows it a moment later.
+  const wanted = useRef(initial);
   const t = copy[locale];
 
   // Swap the language in place, with an animation, and update the address.
   // Each language still has its own page for links, reloads and search.
   function switchTo(next: Locale) {
+    wanted.current = next;
     const update = () => {
       flushSync(() => setLocale(next));
       document.documentElement.lang = copy[next].lang;
+      document.title = copy[next].title;
       document
         .querySelector('meta[name="description"]')
         ?.setAttribute('content', copy[next].description);
+      // Phones share this address, so it must match the language on show.
+      document
+        .querySelector('link[rel="canonical"]')
+        ?.setAttribute('href', new URL(copy[next].path, site.url).href);
     };
     if (!document.startViewTransition || prefersStill()) return update();
     const root = document.documentElement;
     root.classList.add('lang-switching');
     const transition = document.startViewTransition(update);
+    latest.current = transition;
+    keepClicks(transition);
     transition.ready.catch(() => {});
-    transition.finished.finally(() => root.classList.remove('lang-switching'));
+    transition.finished.finally(() => {
+      // A newer switch still needs the class.
+      if (latest.current === transition)
+        root.classList.remove('lang-switching');
+    });
   }
 
   function onSwitch(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -269,6 +284,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
       return;
     event.preventDefault();
     const next = localeOf(t.switchTo.href);
+    if (next === wanted.current) return;
     history.pushState({ locale: next }, '', copy[next].path);
     switchTo(next);
   }
@@ -277,7 +293,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
   useEffect(() => {
     function onPop() {
       const next = localeOf(location.pathname);
-      if (next !== locale) switchTo(next);
+      if (next !== wanted.current) switchTo(next);
     }
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -287,7 +303,7 @@ export function Home({ locale: initial }: { locale: Locale }) {
     <>
       <div className="page">
         <header className="bar">
-          <span>ndre.dev</span>
+          <span>{site.name.toLowerCase()}</span>
           <div className="bar-links" style={part('bar-links')}>
             <a href={t.work.href}>{t.work.label}</a>
             <a
@@ -309,14 +325,9 @@ export function Home({ locale: initial }: { locale: Locale }) {
               {site.handle}
               <span className="dot">.</span>
             </h1>
-            <div className="lede" style={part('lede')}>
-              <p className="role">
-                <Both locale={locale} text={(l) => copy[l].role} />
-              </p>
-              <p className="tagline">
-                <Both locale={locale} text={(l) => copy[l].tagline} />
-              </p>
-            </div>
+            <p className="role" style={part('role')}>
+              <Both locale={locale} text={(l) => copy[l].role} />
+            </p>
             <p className="mail" style={part('mail')}>
               <a href={`mailto:${email}`}>{email}</a>
               <Both locale={locale}>

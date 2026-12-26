@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { prefersStill } from '@/lib/motion';
+import { useEffect, useRef } from 'react';
+import { keepClicks, prefersStill } from '@/lib/motion';
 import { themeColour, themeKey } from '@/lib/theme';
 
 function isLight() {
@@ -14,6 +14,20 @@ function syncThemeColour() {
   for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
     tag.setAttribute('content', colour);
   }
+}
+
+// The Back button can bring a page back as it was, without running the theme
+// script again. Match it to the choice made on the other page.
+function onPageShow(event: PageTransitionEvent) {
+  if (!event.persisted) return;
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(themeKey);
+  } catch {}
+  if (saved !== 'light' && saved !== 'dark') return;
+  if (saved === 'light') document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+  syncThemeColour();
 }
 
 // Timing curve for the circle that reveals the new theme. It maps time to
@@ -60,7 +74,13 @@ export function ThemeToggle({
 }: {
   labels: { toLight: string; toDark: string };
 }) {
-  useEffect(syncThemeColour, []);
+  const latest = useRef<ViewTransition>(undefined);
+
+  useEffect(() => {
+    syncThemeColour();
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
 
   function apply() {
     const root = document.documentElement;
@@ -96,10 +116,14 @@ export function ThemeToggle({
     }
     root.classList.add('theme-switching');
     const transition = document.startViewTransition(apply);
+    latest.current = transition;
+    keepClicks(transition);
     // `ready` rejects when the browser skips the transition, for example on
     // a fast second click. The theme still changes, so there is nothing to do.
     transition.ready.catch(() => {});
     transition.finished.finally(() => {
+      // A newer switch still needs the class and the values.
+      if (latest.current !== transition) return;
       root.classList.remove('theme-switching');
       for (const name of Object.keys(reveal)) root.style.removeProperty(name);
     });

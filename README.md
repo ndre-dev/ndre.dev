@@ -78,7 +78,7 @@ Visitor numbers come from Cloudflare Web Analytics. It uses no cookies, so the s
 
 The site runs on Cloudflare Workers as static files.
 
-Every push to `main` deploys the site. Cloudflare Workers Builds runs `npm run build`, then `npx wrangler deploy`. Build logs are on the `ndre-dev` Worker's Deployments tab in the Cloudflare dashboard.
+Every merge to `main` deploys the site. GitHub blocks a merge until the pull request's Cloudflare build passes, and it blocks direct pushes. Cloudflare Workers Builds runs `npm run build`, then `npx wrangler deploy`. Build logs are on the `ndre-dev` Worker's Deployments tab in the Cloudflare dashboard.
 
 To deploy by hand:
 

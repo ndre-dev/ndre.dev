@@ -108,7 +108,7 @@ async function render({
 
 export const renderOg = (locale: Locale) =>
   render({
-    corner: copy[locale].tagline,
+    corner: site.name.toLowerCase(),
     name: site.handle,
     size: 366,
     left: copy[locale].role,
