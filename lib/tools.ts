@@ -112,19 +112,17 @@ export const tools: Tool[] = [
     },
     steps: {
       en: [
-        'Open about:config and set xpinstall.signatures.required to false. Mozilla has not signed Glance yet, and Firefox and Zen refuse unsigned add-ons. This turns the check off for every add-on, not only Glance.',
         'Download Glance.xpi from the latest release.',
         'In about:addons, open the gear menu, choose Install Add-on From File and pick the file.',
       ],
       pt: [
-        'Abra about:config e mude xpinstall.signatures.required para false. A Mozilla ainda não assinou o Glance, e o Firefox e o Zen recusam extensões sem assinatura. Isso desliga a verificação para todas as extensões, não só o Glance.',
         'Baixe o Glance.xpi da versão mais recente.',
         'Em about:addons, abra o menu da engrenagem, escolha Instalar extensão a partir de arquivo e selecione o arquivo.',
       ],
     },
     needs: {
-      en: 'Zen, or Firefox Developer Edition, Nightly or ESR, version 142 or later. Standard Firefox ignores the setting in step one.',
-      pt: 'Zen, ou Firefox Developer Edition, Nightly ou ESR, versão 142 ou mais recente. O Firefox comum ignora a configuração do primeiro passo.',
+      en: 'Firefox 142 or later, or Zen.',
+      pt: 'Firefox 142 ou mais recente, ou Zen.',
     },
     repo: 'https://github.com/ndre-dev/Glance',
     shot: {
