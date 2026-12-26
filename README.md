@@ -22,7 +22,7 @@ Copy, links and projects live in `lib/site.ts`. The small tools live in `lib/too
 - To change the work section, edit `work` in `copy`. Words between asterisks stand out. The code sample link is `sample`.
 - To change the email address, edit `email`. The page, the footer, the share image and the search data all use it.
 - To add a project, add an entry to `projects`. Give the note in both languages. Project names do not change.
-- To add a tool, add an entry to `tools` and its screenshot to `public/tools/`. The tool gets its own page, share image and sitemap entry.
+- To add a tool, add an entry to `tools` and its screenshot to `public/tools/`. A tool can also have a silent demo video, which plays in place of the screenshot. The tool gets its own page, share image and sitemap entry.
 
 ## Files
 

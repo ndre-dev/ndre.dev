@@ -687,6 +687,17 @@ a.entry:focus-visible .stop,
   height: auto;
 }
 
+/* A full width with a limit, so the video shrinks on phones as a picture does. */
+.tool-video {
+  width: 100%;
+}
+
+.tool-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .tool-parts {
   display: grid;
   gap: 40px;
