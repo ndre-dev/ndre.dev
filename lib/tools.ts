@@ -36,6 +36,63 @@ export type Tool = {
 
 export const tools: Tool[] = [
   {
+    slug: 'stow',
+    name: 'stow',
+    title: 'Stow',
+    search: {
+      en: {
+        title: 'Stow: sort a messy Mac Desktop into folders',
+        description:
+          'Stow sorts the loose files on your Mac Desktop into folders. It reads them on your Mac, shows you the result first, and has undo. Free.',
+      },
+      pt: {
+        title: 'Stow: organize a Mesa do Mac em pastas',
+        description:
+          'O Stow organiza os arquivos soltos da Mesa do Mac em pastas. Lê tudo no próprio Mac, mostra o resultado antes e dá para desfazer. Grátis.',
+      },
+    },
+    note: {
+      en: 'sorts a messy desktop into folders',
+      pt: 'organiza a mesa do mac em pastas',
+    },
+    about: {
+      en: [
+        "Stow sorts the loose files on your Desktop into folders. Apple's on-device model reads what is in each file, so scan0003.pdf can go to Money because it is a water bill.",
+        'A dry run shows your Desktop now, beside your Desktop after a sort. Nothing moves until you say so, and undo puts the files back.',
+        'Your files stay on your Mac. There is no account, no tracking and no network code.',
+      ],
+      pt: [
+        'O Stow organiza em pastas os arquivos soltos da sua Mesa. O modelo da Apple que roda no próprio Mac lê cada arquivo, então o scan0003.pdf pode ir para Money porque é uma conta de água.',
+        'Uma simulação mostra a sua Mesa agora, ao lado de como ela ficaria. Nada sai do lugar até você mandar, e dá para desfazer e pôr os arquivos de volta.',
+        'Seus arquivos ficam no seu Mac. Sem conta, sem rastreamento e sem código de rede. O app é só em inglês.',
+      ],
+    },
+    install: 'brew install ndre-dev/tap/stow-app',
+    needs: {
+      en: 'macOS 27 and Apple Silicon. Without Apple Intelligence, Stow can only sort by kind of file.',
+      pt: 'macOS 27 e Apple Silicon. Sem a Apple Intelligence, o Stow só organiza por tipo de arquivo.',
+    },
+    repo: 'https://github.com/ndre-dev/Stow',
+    shot: {
+      src: '/tools/stow.webp',
+      width: 1042,
+      height: 804,
+      alt: {
+        en: 'A dry run in Stow: a Desktop with 20 loose files now, and most of them in folders after.',
+        pt: 'Uma simulação no Stow: a Mesa com 20 arquivos soltos agora e, depois, a maioria deles em pastas.',
+      },
+    },
+    video: {
+      src: '/tools/stow.mp4',
+      alt: {
+        en: 'Silent demo: a dry run in Stow. The Desktop now, with 20 loose files, is beside the Desktop after a sort. A slider goes from Balanced to Specific to Broad, and the new folders change from subjects, to smaller subjects, to kinds of file.',
+        pt: 'Demo sem som: uma simulação no Stow. A Mesa agora, com 20 arquivos soltos, está ao lado de como ficaria. Um controle vai de Balanced a Specific e a Broad, e as novas pastas mudam de assuntos para assuntos menores e para tipos de arquivo.',
+      },
+    },
+    category: 'UtilitiesApplication',
+    platform: 'macOS 27 or later',
+  },
+  {
     slug: 'trickle',
     name: 'trickle',
     title: 'Trickle',
