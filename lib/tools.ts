@@ -174,10 +174,12 @@ export const tools: Tool[] = [
       en: [
         'Download Glance.xpi from the latest release.',
         'In about:addons, open the gear menu, choose Install Add-on From File and pick the file.',
+        'Reload any GitHub tabs that are already open.',
       ],
       pt: [
         'Baixe o Glance.xpi da versão mais recente.',
         'Em about:addons, abra o menu da engrenagem, escolha Instalar extensão a partir de arquivo e selecione o arquivo.',
+        'Recarregue as abas do GitHub que já estiverem abertas.',
       ],
     },
     needs: {
