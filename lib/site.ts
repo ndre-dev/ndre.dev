@@ -45,7 +45,8 @@ export const copy: Record<Locale, Copy> = {
     role: 'senior shopify engineer in manchester',
     title: `${site.name} · senior Shopify engineer in Manchester`,
     description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for permanent or contract work.`,
-    studioNote: 'my studio. shopify stores, apps and integrations',
+    studioNote:
+      'my studio. ios and android apps for shopify stores, and the stores too',
     linksLabel: 'Links',
     work: {
       label: 'work',
@@ -83,7 +84,8 @@ export const copy: Record<Locale, Copy> = {
     role: 'dev shopify sênior em manchester',
     title: `${site.name} · dev Shopify sênior em Manchester`,
     description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para emprego fixo ou contratos.`,
-    studioNote: 'meu estúdio. lojas, apps e integrações shopify',
+    studioNote:
+      'meu estúdio. apps ios e android para lojas shopify, e as lojas também',
     linksLabel: 'Links',
     work: {
       label: 'trabalho',
