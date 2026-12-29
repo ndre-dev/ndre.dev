@@ -44,7 +44,7 @@ export const copy: Record<Locale, Copy> = {
     ogLocale: 'en_GB',
     role: 'senior shopify engineer in manchester',
     title: `${site.name} · senior Shopify engineer in Manchester`,
-    description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native. Available for permanent or contract work.`,
+    description: `${site.name}, senior Shopify engineer in Manchester. Themes, custom apps, integrations and React Native mobile apps. Available for contract work.`,
     studioNote:
       'my studio. ios and android apps for shopify stores, and the stores too',
     linksLabel: 'Links',
@@ -53,8 +53,8 @@ export const copy: Record<Locale, Copy> = {
       href: '/#work',
       lines: [
         '*six years building shopify themes, custom apps and integrations.* i was *technical lead and sole developer* for a uk retail group.',
-        'i *shipped react native* to real shoppers on the app store and google play, and led migrations from woocommerce to shopify. earlier, 30+ client stores at an agency.',
-        '*available now for permanent or contract work*, remote or hybrid from manchester.',
+        'i *shipped an iphone and android app*, built with react native, to real shoppers on the app store and google play. i also led migrations from woocommerce to shopify. earlier, 30+ client stores at an agency.',
+        '*available now for contract work*, remote or hybrid from manchester.',
       ],
       stack:
         'works with liquid, online store 2.0, shopify functions, the graphql admin api, hydrogen, typescript, react, react native, node.js, postgres and aws',
@@ -83,7 +83,7 @@ export const copy: Record<Locale, Copy> = {
     ogLocale: 'pt_BR',
     role: 'dev shopify sênior em manchester',
     title: `${site.name} · dev Shopify sênior em Manchester`,
-    description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e React Native. Disponível para emprego fixo ou contratos.`,
+    description: `${site.name}, dev Shopify sênior em Manchester. Temas, apps sob medida, integrações e apps mobile em React Native. Disponível para contratos.`,
     studioNote:
       'meu estúdio. apps ios e android para lojas shopify, e as lojas também',
     linksLabel: 'Links',
@@ -92,8 +92,8 @@ export const copy: Record<Locale, Copy> = {
       href: '/pt-br#work',
       lines: [
         '*seis anos criando temas, apps sob medida e integrações shopify.* fui *líder técnico e único dev* de um grupo de varejo britânico.',
-        '*levei react native* a clientes reais na app store e no google play, e liderei migrações do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
-        '*disponível agora para emprego fixo ou contratos*, remoto ou híbrido em manchester.',
+        '*lancei um app para iphone e android*, feito com react native, para clientes reais na app store e no google play. também liderei migrações do woocommerce para o shopify. antes, 30+ lojas de clientes em uma agência.',
+        '*disponível agora para contratos*, remoto ou híbrido em manchester.',
       ],
       stack:
         'trabalha com liquid, online store 2.0, shopify functions, graphql admin api, hydrogen, typescript, react, react native, node.js, postgres e aws',
